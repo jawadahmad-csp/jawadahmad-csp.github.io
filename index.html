@@ -140,21 +140,21 @@
   .gallery figure.model img{object-fit:contain;background:#e3dabf}
 
   /* ---------- videos ---------- */
-  .videos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .videos{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:22px}
   .videos figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .videos video{width:100%;height:auto;display:block;background:#0e2a44}
   .videos figcaption{padding:14px 18px;font-size:.9rem;color:#33475a}
   .videos figcaption b{color:var(--navy)}
 
-  /* ---------- building rises (scroll animation) ---------- */
-  .rise-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-  .rise svg{width:100%;height:auto;display:block}
-  .rise-stages{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-  .rise-stages li{border-left:3px solid var(--line);padding-left:16px}
-  .rise-stages li.in{border-left-color:var(--amber)}
-  .rise-stages .no{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--amber)}
-  .rise-stages h3{margin:.15rem 0 .2rem;font-size:1.12rem}
-  .rise-stages p{margin:0;color:var(--muted);font-size:.96rem}
+  /* ---------- load path: scroll rail (wide screens only) ---------- */
+  .loadrail{position:fixed;left:18px;top:50%;transform:translateY(-50%);height:260px;z-index:40;display:none;align-items:stretch;gap:10px;pointer-events:none}
+  .loadrail-line{position:relative;width:2px;background:rgba(18,54,83,.16);border-radius:2px}
+  .loadrail-fill{position:absolute;top:0;left:0;width:100%;height:0%;background:var(--amber);border-radius:2px}
+  .loadrail-dot{position:absolute;left:50%;top:0%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(217,138,18,.28)}
+  .loadrail-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  @media (min-width:1280px){.loadrail{display:flex}}
+
+
 
   /* ---------- timeline ---------- */
   .timeline{position:relative;margin:10px 0 0;padding-left:34px}
@@ -223,7 +223,6 @@
     nav.top .brand{font-size:.92rem}
     nav.top .cv{padding:7px 12px;font-size:.85rem}
     .gallery figure.model img{height:320px}
-    .rise-grid{grid-template-columns:1fr;gap:24px}
     section[id],footer[id]{scroll-margin-top:104px}
     section.block{padding:46px 0}
     header.hero{min-height:88vh}
@@ -286,74 +285,13 @@
   </div>
 </header>
 
-<section class="block rise" id="rise">
-  <div class="wrap">
-    <p class="kicker reveal">How a building rises</p>
-    <h2 class="sec reveal">Foundation first. Then floor by floor.</h2>
-    <p class="sec-intro reveal">Scroll down and the frame goes up — the way I build every structure, in Revit, in analysis and on site: from the ground up, one level at a time.</p>
-    <div class="rise-grid">
-      <svg viewBox="0 0 580 400" role="img" aria-label="A two-storey frame rising: foundation, ground floor, first floor, roof">
-        <rect x="0" y="362" width="580" height="38" fill="#e6dcc4"/>
-        <rect x="0" y="360" width="580" height="3" fill="#33475a"/>
-        <g class="reveal" style="transition-delay:0s">
-          <rect x="80" y="360" width="360" height="16" fill="#8a97a3"/>
-          <rect x="80" y="346" width="360" height="14" fill="#6d7d8c"/>
-        </g>
-        <g class="reveal" style="transition-delay:.45s">
-          <rect x="96" y="260" width="14" height="86" fill="#123653"/>
-          <rect x="196" y="260" width="14" height="86" fill="#123653"/>
-          <rect x="324" y="260" width="14" height="86" fill="#123653"/>
-          <rect x="424" y="260" width="14" height="86" fill="#123653"/>
-          <rect x="72" y="246" width="376" height="14" fill="#0e2a44"/>
-          <line x1="452" y1="253" x2="466" y2="253" stroke="#5a6b7a" stroke-dasharray="3 3"/>
-          <text x="470" y="257" font-size="13" fill="#5a6b7a">Ground floor</text>
-        </g>
-        <g class="reveal" style="transition-delay:.9s">
-          <rect x="96" y="170" width="14" height="76" fill="#123653"/>
-          <rect x="196" y="170" width="14" height="76" fill="#123653"/>
-          <rect x="324" y="170" width="14" height="76" fill="#123653"/>
-          <rect x="424" y="170" width="14" height="76" fill="#123653"/>
-          <rect x="72" y="156" width="376" height="14" fill="#0e2a44"/>
-          <line x1="452" y1="163" x2="466" y2="163" stroke="#5a6b7a" stroke-dasharray="3 3"/>
-          <text x="470" y="167" font-size="13" fill="#5a6b7a">First floor</text>
-        </g>
-        <g class="reveal" style="transition-delay:1.35s">
-          <rect x="96" y="96" width="14" height="60" fill="#123653"/>
-          <rect x="196" y="96" width="14" height="60" fill="#123653"/>
-          <rect x="324" y="96" width="14" height="60" fill="#123653"/>
-          <rect x="424" y="96" width="14" height="60" fill="#123653"/>
-          <rect x="72" y="82" width="376" height="14" fill="#0e2a44"/>
-          <rect x="72" y="70" width="376" height="12" fill="#d98a12"/>
-          <rect x="320" y="40" width="64" height="42" fill="#123653"/>
-          <line x1="452" y1="89" x2="466" y2="89" stroke="#5a6b7a" stroke-dasharray="3 3"/>
-          <text x="470" y="93" font-size="13" fill="#5a6b7a">Roof</text>
-        </g>
-      </svg>
-      <ol class="rise-stages">
-        <li class="reveal" style="transition-delay:0s">
-          <span class="no">01</span>
-          <h3>Foundation</h3>
-          <p>Strip footings and plinth beam, set out on the surveyed plot.</p>
-        </li>
-        <li class="reveal" style="transition-delay:.45s">
-          <span class="no">02</span>
-          <h3>Ground floor</h3>
-          <p>Columns rise from the plinth, and the ground slab ties them together.</p>
-        </li>
-        <li class="reveal" style="transition-delay:.9s">
-          <span class="no">03</span>
-          <h3>First floor</h3>
-          <p>The frame repeats — columns, then the first-floor slab.</p>
-        </li>
-        <li class="reveal" style="transition-delay:1.35s">
-          <span class="no">04</span>
-          <h3>Roof</h3>
-          <p>Roof slab, parapet and stair head. The frame is complete.</p>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
+<!-- Load path: a dot travels down this rail as you scroll, like a load moving down through the building. -->
+<div class="loadrail" id="loadrail" aria-hidden="true">
+  <div class="loadrail-line"><span class="loadrail-fill" id="loadFill"></span><span class="loadrail-dot" id="loadDot"></span></div>
+  <span class="loadrail-label" id="loadLabel">Roof</span>
+</div>
+
+
 
 <section class="block" id="about">
   <div class="wrap">
@@ -487,15 +425,11 @@
   <div class="wrap">
     <p class="kicker reveal">Project videos</p>
     <h2 class="sec reveal">The work, moving</h2>
-    <p class="sec-intro reveal">A 4D construction simulation and a rendered walkthrough — the same projects as the drawings above.</p>
+    <p class="sec-intro reveal">A rendered walkthrough of a single-storey courtyard house — the same kind of work as the drawings above.</p>
     <div class="videos">
       <figure class="reveal">
-        <video controls preload="metadata" playsinline poster="house-timeliner-poster.jpg" src="house-timeliner.mp4"></video>
-        <figcaption><b>4D construction simulation.</b> Navisworks TimeLiner of the two-storey house — the frame rises day by day. PGD BIM &amp; Construction Management.</figcaption>
-      </figure>
-      <figure class="reveal">
         <video controls preload="metadata" playsinline poster="qamar-project-poster.jpg" src="qamar-project.mp4"></video>
-        <figcaption><b>Courtyard house walkthrough.</b> Rendered flythrough of the Qamar Zaman project — single-storey house with courtyard and gate.</figcaption>
+        <figcaption><b>Courtyard house walkthrough.</b> Rendered flythrough — single-storey house with courtyard and gate.</figcaption>
       </figure>
     </div>
   </div>
@@ -672,6 +606,27 @@
       entries.forEach(function(e){ if (e.isIntersecting) { animateNum(e.target); no.unobserve(e.target); } });
     }, {threshold: 0.4});
     nums.forEach(function(el){ no.observe(el); });
+  }
+  /* Load path: a dot travels down the rail as you scroll, like a load moving down the building. */
+  var rail = document.getElementById('loadrail');
+  if (rail) {
+    var dot = document.getElementById('loadDot'), fill = document.getElementById('loadFill'), lab = document.getElementById('loadLabel');
+    var names = {about:'About', projects:'Projects', drawings:'Drawings', videos:'Videos', experience:'Experience', skills:'Skills', certificates:'Certificates', contact:'Contact'};
+    var secs = [];
+    Object.keys(names).forEach(function(id){ var el = document.getElementById(id); if (el) secs.push({el:el, name:names[id]}); });
+    function onScroll(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      dot.style.top = (p * 100) + '%';
+      fill.style.height = (p * 100) + '%';
+      var cur = 'Roof';
+      for (var i = 0; i < secs.length; i++) { if (window.scrollY + window.innerHeight * 0.3 >= secs[i].el.offsetTop) cur = secs[i].name; }
+      lab.textContent = cur;
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); } }, {passive:true});
+    window.addEventListener('resize', onScroll);
+    onScroll();
   }
 })();
 </script>
