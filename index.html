@@ -58,6 +58,7 @@
   nav.top .links a:hover{background:rgba(255,255,255,.12);color:#fff}
   nav.top .cv{margin-left:6px;background:var(--amber);color:#201600;font-weight:700;text-decoration:none;font-size:.9rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
   nav.top .cv:hover{background:#eaa51f}
+  section[id],footer[id]{scroll-margin-top:72px}
 
   /* ---------- hero ---------- */
   header.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
@@ -197,7 +198,13 @@
     .gallery img{height:230px}
   }
   @media (max-width:640px){
-    nav.top .links{display:none}
+    nav.top .wrap{flex-wrap:wrap;gap:6px 14px;padding-top:8px;padding-bottom:8px}
+    nav.top .links{display:flex;order:3;flex-basis:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    nav.top .links::-webkit-scrollbar{display:none}
+    nav.top .links a{white-space:nowrap}
+    nav.top .brand{font-size:.92rem}
+    nav.top .cv{padding:7px 12px;font-size:.85rem}
+    section[id],footer[id]{scroll-margin-top:104px}
     section.block{padding:46px 0}
     header.hero{min-height:88vh}
     .btn{padding:12px 20px;font-size:.95rem}
@@ -223,10 +230,12 @@
   <div class="wrap">
     <a class="brand" href="#top">JAWAD AHMAD <span>— CIVIL ENGINEER</span></a>
     <div class="links">
+      <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#drawings">Drawings</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
       <a href="#contact">Contact</a>
     </div>
     <a class="cv" href="Jawad-Ahmad-Resume.pdf">Download CV</a>
