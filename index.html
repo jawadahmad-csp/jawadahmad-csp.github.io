@@ -183,7 +183,8 @@
 
   /* ---------- certificates ---------- */
   .certs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .cert{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .cert{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+  .cert:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,14,17,.35)}
   .cert h3{color:#fff;font-size:1.15rem}
   .cert .who{color:#ffd98a;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
   .cert p{color:#d7e3ee;margin-bottom:0}
@@ -199,6 +200,14 @@
   .contact-grid a:hover{background:rgba(255,255,255,.16)}
   .contact-grid a small{display:block;font-weight:400;font-size:.8rem;color:#9db4c6}
   footer .fine{border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:.85rem;color:#9db4c6;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* ---------- back to top ---------- */
+  .totop{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--navy);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s ease,background .2s ease}
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--amber);border-color:var(--amber)}
+
+  /* ---------- keyboard focus ---------- */
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
   /* ---------- reveal + count-up (JS only) ---------- */
   html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
@@ -323,27 +332,11 @@
     <h2 class="sec reveal">Education</h2>
     <div class="timeline">
       <div class="tl-item reveal">
-        <span class="when">2018</span>
-        <h3>SSC — Matriculation (Science)</h3>
-        <p class="org">Arsalan Model School, Phandu Chowk, Peshawar &middot; Board of Intermediate &amp; Secondary Education, Peshawar</p>
+        <span class="when">2025 — 2026</span>
+        <h3>Postgraduate Diploma in BIM &amp; Construction Management</h3>
+        <p class="org">CanBIM, Brains Institute, Peshawar &middot; Completed 2026, diploma to be received in 2027</p>
         <ul>
-          <li>852 / 1100 marks &mdash; Grade A (77.5%).</li>
-        </ul>
-      </div>
-      <div class="tl-item reveal">
-        <span class="when">2021</span>
-        <h3>HSSC — FSc Pre-Engineering</h3>
-        <p class="org">Peshawar Model Degree College (Boys), Jamil Chowk, Ring Road, Peshawar &middot; Board of Intermediate &amp; Secondary Education, Peshawar</p>
-        <ul>
-          <li>794 / 1100 marks &mdash; Grade A (72.2%).</li>
-        </ul>
-      </div>
-      <div class="tl-item reveal">
-        <span class="when">2023</span>
-        <h3>Diploma in Information Technology (DIT)</h3>
-        <p class="org">Apex Institute and College of Computer Sciences, Peshawar &middot; Khyber Pakhtunkhwa Board of Technical &amp; Commerce Education</p>
-        <ul>
-          <li>One-year diploma, examined March 2023 &mdash; 1004 / 1400 marks, Grade A (71.7%).</li>
+          <li>Advanced 3D structural modelling, digital twin integration, and automation of construction workflows with construction management.</li>
         </ul>
       </div>
       <div class="tl-item reveal">
@@ -355,11 +348,27 @@
         </ul>
       </div>
       <div class="tl-item reveal">
-        <span class="when">2025 — 2026</span>
-        <h3>Postgraduate Diploma in BIM &amp; Construction Management</h3>
-        <p class="org">CanBIM, Brains Institute, Peshawar &middot; Completed 2026 (certificate awaited)</p>
+        <span class="when">2023</span>
+        <h3>Diploma in Information Technology (DIT)</h3>
+        <p class="org">Apex Institute and College of Computer Sciences, Peshawar &middot; Khyber Pakhtunkhwa Board of Technical &amp; Commerce Education</p>
         <ul>
-          <li>Advanced 3D structural modelling, digital twin integration, and automation of construction workflows with construction management.</li>
+          <li>One-year diploma, examined March 2023 &mdash; 1004 / 1400 marks, Grade A (71.7%).</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">2021</span>
+        <h3>HSSC — FSc Pre-Engineering</h3>
+        <p class="org">Peshawar Model Degree College (Boys), Jamil Chowk, Ring Road, Peshawar &middot; Board of Intermediate &amp; Secondary Education, Peshawar</p>
+        <ul>
+          <li>794 / 1100 marks &mdash; Grade A (72.2%).</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">2018</span>
+        <h3>SSC — Matriculation (Science)</h3>
+        <p class="org">Arsalan Model School, Phandu Chowk, Peshawar &middot; Board of Intermediate &amp; Secondary Education, Peshawar</p>
+        <ul>
+          <li>852 / 1100 marks &mdash; Grade A (77.5%).</li>
         </ul>
       </div>
     </div>
@@ -428,7 +437,7 @@
     <p class="sec-intro reveal">Sheets and models from my work — the TMA project I modelled completely in BIM, my BIM diploma house project, and a Civil 3D road design.</p>
     <div class="gallery">
       <figure class="reveal wide" id="tma-arch-fig">
-        <img src="tma-architectural.jpg" alt="TMA project — architectural drawing" onerror="document.getElementById('tma-arch-fig').style.display='none'">
+        <img src="tma-architectural.jpg" alt="TMA project — architectural drawing" loading="lazy" onerror="document.getElementById('tma-arch-fig').style.display='none'">
         <figcaption><b>TMA project — architectural drawing.</b> The architectural drawing of the TMA project (my LinkedIn cover).</figcaption>
       </figure>
       <figure class="reveal">
@@ -596,6 +605,12 @@
     <h2 class="sec reveal">Credentials</h2>
     <div class="certs" style="margin-top:26px">
       <div class="cert reveal">
+        <span class="who">Pakistan Engineering Council</span>
+        <h3>Registered Engineer</h3>
+        <p>Application submitted; challan paid 7 December 2026; registration number awaited.</p>
+        <span class="pill">Application completed</span>
+      </div>
+      <div class="cert reveal">
         <span class="who">EC-Council &middot; 2025</span>
         <h3>Computer Hacking Forensic Investigator (CHFI)</h3>
         <p>Passed the CHFI examination in computer hacking forensic investigation. Issued 23 July 2025; renewable 1 August 2028.</p>
@@ -608,15 +623,15 @@
         <span class="pill">Grade A+</span>
       </div>
       <div class="cert reveal">
-        <span class="who">Pakistan Engineering Council</span>
-        <h3>Registered Engineer</h3>
-        <p>Application submitted; challan paid 7 December 2026; registration number awaited.</p>
-        <span class="pill">Application completed</span>
-      </div>
-      <div class="cert reveal">
         <span class="who">Al-Hassan Institute &middot; 2022</span>
         <h3>Python Programming</h3>
         <p>Course completion &mdash; Python programming.</p>
+        <span class="pill">Completed 2022</span>
+      </div>
+      <div class="cert reveal">
+        <span class="who">Al-Hassan Institute &middot; 2022</span>
+        <h3>Web Development</h3>
+        <p>Course completion &mdash; web development, 1 March to 1 September 2022.</p>
         <span class="pill">Completed 2022</span>
       </div>
       <div class="cert reveal">
@@ -624,12 +639,6 @@
         <h3>C++ Programming</h3>
         <p>Course completion &mdash; C++ programming, 15 July to 1 October 2021.</p>
         <span class="pill">Completed 2021</span>
-      </div>
-      <div class="cert reveal">
-        <span class="who">Al-Hassan Institute &middot; 2022</span>
-        <h3>Web Development</h3>
-        <p>Course completion &mdash; web development, 1 March to 1 September 2022.</p>
-        <span class="pill">Completed 2022</span>
       </div>
     </div>
   </div>
@@ -650,6 +659,7 @@
     <p class="reveal" style="color:#d7e3ee">Based in Phandu Bala, Peshawar, Pakistan.</p>
     <div class="fine">
       <span>&copy; 2026 Jawad Ahmad — Civil Engineer</span>
+      <span>Last updated December 2026</span>
     </div>
   </div>
 </footer>
@@ -704,6 +714,13 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { lb.classList.remove('open'); lbImg.src = ''; } });
   }
 
+  /* Back to top: show the button once the page is scrolled. */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){ toTop.classList.toggle('show', window.scrollY > 600); }, {passive:true});
+    toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  }
+
   /* Load path: a dot travels down the rail as you scroll, like a load moving down the building. */
   var rail = document.getElementById('loadrail');
   if (rail) {
@@ -727,5 +744,6 @@
   }
 })();
 </script>
+<button class="totop" id="toTop" aria-label="Back to top" title="Back to top">&uarr;</button>
 </body>
 </html>
