@@ -139,6 +139,16 @@
   .gallery figure.wide img{height:340px}
   .gallery figure.model img{object-fit:contain;background:#e3dabf}
 
+  /* ---------- building rises (scroll animation) ---------- */
+  .rise-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .rise svg{width:100%;height:auto;display:block}
+  .rise-stages{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+  .rise-stages li{border-left:3px solid var(--line);padding-left:16px}
+  .rise-stages li.in{border-left-color:var(--amber)}
+  .rise-stages .no{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--amber)}
+  .rise-stages h3{margin:.15rem 0 .2rem;font-size:1.12rem}
+  .rise-stages p{margin:0;color:var(--muted);font-size:.96rem}
+
   /* ---------- timeline ---------- */
   .timeline{position:relative;margin:10px 0 0;padding-left:34px}
   .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -206,6 +216,7 @@
     nav.top .brand{font-size:.92rem}
     nav.top .cv{padding:7px 12px;font-size:.85rem}
     .gallery figure.model img{height:320px}
+    .rise-grid{grid-template-columns:1fr;gap:24px}
     section[id],footer[id]{scroll-margin-top:104px}
     section.block{padding:46px 0}
     header.hero{min-height:88vh}
@@ -265,6 +276,75 @@
     <p class="hero-credit">Cover: the TMA project — modelled completely in BIM by Jawad Ahmad.</p>
   </div>
 </header>
+
+<section class="block rise" id="rise">
+  <div class="wrap">
+    <p class="kicker reveal">How a building rises</p>
+    <h2 class="sec reveal">Foundation first. Then floor by floor.</h2>
+    <p class="sec-intro reveal">Scroll down and the frame goes up — the way I build every structure, in Revit, in analysis and on site: from the ground up, one level at a time.</p>
+    <div class="rise-grid">
+      <svg viewBox="0 0 580 400" role="img" aria-label="A two-storey frame rising: foundation, ground floor, first floor, roof">
+        <rect x="0" y="362" width="580" height="38" fill="#e6dcc4"/>
+        <rect x="0" y="360" width="580" height="3" fill="#33475a"/>
+        <g class="reveal" style="transition-delay:0s">
+          <rect x="80" y="360" width="360" height="16" fill="#8a97a3"/>
+          <rect x="80" y="346" width="360" height="14" fill="#6d7d8c"/>
+        </g>
+        <g class="reveal" style="transition-delay:.45s">
+          <rect x="96" y="260" width="14" height="86" fill="#123653"/>
+          <rect x="196" y="260" width="14" height="86" fill="#123653"/>
+          <rect x="324" y="260" width="14" height="86" fill="#123653"/>
+          <rect x="424" y="260" width="14" height="86" fill="#123653"/>
+          <rect x="72" y="246" width="376" height="14" fill="#0e2a44"/>
+          <line x1="452" y1="253" x2="466" y2="253" stroke="#5a6b7a" stroke-dasharray="3 3"/>
+          <text x="470" y="257" font-size="13" fill="#5a6b7a">Ground floor</text>
+        </g>
+        <g class="reveal" style="transition-delay:.9s">
+          <rect x="96" y="170" width="14" height="76" fill="#123653"/>
+          <rect x="196" y="170" width="14" height="76" fill="#123653"/>
+          <rect x="324" y="170" width="14" height="76" fill="#123653"/>
+          <rect x="424" y="170" width="14" height="76" fill="#123653"/>
+          <rect x="72" y="156" width="376" height="14" fill="#0e2a44"/>
+          <line x1="452" y1="163" x2="466" y2="163" stroke="#5a6b7a" stroke-dasharray="3 3"/>
+          <text x="470" y="167" font-size="13" fill="#5a6b7a">First floor</text>
+        </g>
+        <g class="reveal" style="transition-delay:1.35s">
+          <rect x="96" y="96" width="14" height="60" fill="#123653"/>
+          <rect x="196" y="96" width="14" height="60" fill="#123653"/>
+          <rect x="324" y="96" width="14" height="60" fill="#123653"/>
+          <rect x="424" y="96" width="14" height="60" fill="#123653"/>
+          <rect x="72" y="82" width="376" height="14" fill="#0e2a44"/>
+          <rect x="72" y="70" width="376" height="12" fill="#d98a12"/>
+          <rect x="320" y="40" width="64" height="42" fill="#123653"/>
+          <line x1="452" y1="89" x2="466" y2="89" stroke="#5a6b7a" stroke-dasharray="3 3"/>
+          <text x="470" y="93" font-size="13" fill="#5a6b7a">Roof</text>
+        </g>
+      </svg>
+      <ol class="rise-stages">
+        <li class="reveal" style="transition-delay:0s">
+          <span class="no">01</span>
+          <h3>Foundation</h3>
+          <p>Strip footings and plinth beam, set out on the surveyed plot.</p>
+        </li>
+        <li class="reveal" style="transition-delay:.45s">
+          <span class="no">02</span>
+          <h3>Ground floor</h3>
+          <p>Columns rise from the plinth, and the ground slab ties them together.</p>
+        </li>
+        <li class="reveal" style="transition-delay:.9s">
+          <span class="no">03</span>
+          <h3>First floor</h3>
+          <p>The frame repeats — columns, then the first-floor slab.</p>
+        </li>
+        <li class="reveal" style="transition-delay:1.35s">
+          <span class="no">04</span>
+          <h3>Roof</h3>
+          <p>Roof slab, parapet and stair head. The frame is complete.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="block" id="about">
   <div class="wrap">
