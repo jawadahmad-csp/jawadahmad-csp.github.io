@@ -253,6 +253,7 @@
     <a class="brand" href="#top">JAWAD AHMAD <span>— CIVIL ENGINEER</span></a>
     <div class="links">
       <a href="#about">About</a>
+      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
       <a href="#drawings">Drawings</a>
       <a href="#videos">Videos</a>
@@ -311,6 +312,31 @@
       <div>
         <b>Priced BOQs</b>
         <p>Complete, priced bills of quantities from architectural and structural drawings — quantities by the Centre Line Method, rates from the Market Rate System.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="education">
+  <div class="wrap">
+    <p class="kicker reveal">Education</p>
+    <h2 class="sec reveal">Education</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="when">2021 — 2025</span>
+        <h3>BE — Civil Engineering</h3>
+        <p class="org">Brains Institute, Peshawar &middot; Cumulative GPA: 3.79 / 4.00</p>
+        <ul>
+          <li>Honours: awarded for excellence in AI-driven structural research and engineering design.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">2025 — 2026</span>
+        <h3>Postgraduate Diploma in BIM &amp; Construction Management</h3>
+        <p class="org">CanBIM, Brains Institute, Peshawar &middot; Completed 2026 (certificate awaited)</p>
+        <ul>
+          <li>Advanced 3D structural modelling, digital twin integration, and automation of construction workflows with construction management.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -461,8 +487,8 @@
 
 <section class="block alt" id="experience">
   <div class="wrap">
-    <p class="kicker reveal">Experience &amp; Education</p>
-    <h2 class="sec reveal">Where I have worked &amp; studied</h2>
+    <p class="kicker reveal">Experience</p>
+    <h2 class="sec reveal">Where I have worked</h2>
     <div class="timeline">
       <div class="tl-item reveal">
         <span class="when">March 2026 — Present</span>
@@ -506,22 +532,6 @@
         <ul>
           <li>Provided 5 years of technical instruction in Python, HTML, CSS and JavaScript.</li>
           <li>Taught foundational Networking and ICT modules to establish student proficiency in modern digital infrastructure.</li>
-        </ul>
-      </div>
-      <div class="tl-item edu reveal">
-        <span class="when">2021 — 2025</span>
-        <h3>BE — Civil Engineering</h3>
-        <p class="org">Brains Institute, Peshawar &middot; Cumulative GPA: 3.79 / 4.00</p>
-        <ul>
-          <li>Honours: awarded for excellence in AI-driven structural research and engineering design.</li>
-        </ul>
-      </div>
-      <div class="tl-item edu reveal">
-        <span class="when">2025 — 2026</span>
-        <h3>Postgraduate Diploma in BIM &amp; Construction Management</h3>
-        <p class="org">CanBIM, Brains Institute, Peshawar &middot; Completed 2026 (certificate awaited)</p>
-        <ul>
-          <li>Advanced 3D structural modelling, digital twin integration, and automation of construction workflows with construction management.</li>
         </ul>
       </div>
     </div>
@@ -650,7 +660,7 @@
   var rail = document.getElementById('loadrail');
   if (rail) {
     var dot = document.getElementById('loadDot'), fill = document.getElementById('loadFill'), lab = document.getElementById('loadLabel');
-    var names = {about:'About', projects:'Projects', drawings:'Drawings', videos:'Videos', experience:'Experience', skills:'Skills', certificates:'Certificates', contact:'Contact'};
+    var names = {about:'About', education:'Education', projects:'Projects', drawings:'Drawings', videos:'Videos', experience:'Experience', skills:'Skills', certificates:'Certificates', contact:'Contact'};
     var secs = [];
     Object.keys(names).forEach(function(id){ var el = document.getElementById(id); if (el) secs.push({el:el, name:names[id]}); });
     function onScroll(){
