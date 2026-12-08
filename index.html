@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jawad Ahmad — Civil Engineer</title>
+<meta name="description" content="Jawad Ahmad — Civil Engineer (BE, GPA 3.79/4.00) with a Postgraduate Diploma in BIM & Construction Management. AI-driven quantity and cost estimation, structural consultancy and BIM automation.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --navy:#0e2a44; --navy-2:#123653; --ink:#1c2b38; --muted:#5a6b7a;
+    --paper:#f4f6f8; --card:#ffffff; --line:#dbe3ea; --amber:#d98a12;
+    --amber-soft:#fdf3e0; --blue:#1f6fb2; --radius:14px;
+    --shadow:0 10px 30px rgba(14,42,68,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  h1,h2,h3{line-height:1.2;margin:0 0 .5rem;color:var(--navy)}
+  p{margin:0 0 .8rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- top nav ---------- */
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(14,42,68,.96);backdrop-filter:blur(4px)}
+  nav.top .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
+  nav.top .brand{color:#fff;font-weight:700;letter-spacing:.06em;text-decoration:none;font-size:1.02rem;white-space:nowrap}
+  nav.top .brand span{color:var(--amber)}
+  nav.top .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.top .links a{color:#d7e3ee;text-decoration:none;font-size:.92rem;padding:8px 10px;border-radius:8px}
+  nav.top .links a:hover{background:rgba(255,255,255,.12);color:#fff}
+  nav.top .cv{margin-left:6px;background:var(--amber);color:#201600;font-weight:700;text-decoration:none;font-size:.9rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  nav.top .cv:hover{background:#eaa51f}
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+  header.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  header.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,42,.25) 0%,rgba(10,26,42,.55) 55%,rgba(10,26,42,.92) 100%)}
+  header.hero .wrap{position:relative;padding:90px 22px 64px;width:100%}
+  .hero-id{display:flex;gap:22px;align-items:flex-start}
+  .headshot{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(0,0,0,.45);flex:none;margin-top:6px}
+  .eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd98a;background:rgba(14,42,68,.55);border:1px solid rgba(255,217,138,.55);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  header.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-.01em;margin-bottom:.2rem;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  header.hero .role{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:600;color:#ffd98a;margin-bottom:14px}
+  header.hero .lede{max-width:640px;font-size:1.08rem;color:#eef4f8;margin-bottom:26px}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;font-size:1rem;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-amber{background:var(--amber);color:#201600;box-shadow:0 8px 22px rgba(217,138,18,.45)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.85);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .hero-credit{margin-top:26px;font-size:.82rem;color:#c8d6e2}
+  .hero-credit a{color:#ffd98a}
+
+  /* ---------- stats ---------- */
+  section.stats{background:var(--navy);color:#fff;padding:44px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{text-align:center;padding:10px 8px;border-left:1px solid rgba(255,255,255,.16)}
+  .stat:first-child{border-left:none}
+  .stat .num{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:800;color:#ffd98a;line-height:1.05;font-variant-numeric:tabular-nums}
+  .stat .lbl{font-size:.92rem;color:#d7e3ee;margin-top:6px}
+  .stat .sub{font-size:.8rem;color:#9db4c6}
+
+  /* ---------- sections ---------- */
+  section.block{padding:64px 0}
+  section.block.alt{background:#fff}
+  .kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  h2.sec{font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:6px}
+  h2.sec::after{content:"";display:block;width:56px;height:4px;background:var(--amber);border-radius:2px;margin-top:12px}
+  .sec-intro{color:var(--muted);max-width:720px;margin-bottom:30px}
+  .lead{font-size:1.12rem;max-width:780px}
+
+  /* ---------- project cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(14,42,68,.18)}
+  .card figure{margin:0}
+  .card figure img{width:100%;height:220px;object-fit:cover;object-position:center top}
+  .card figure figcaption{font-size:.8rem;color:var(--muted);padding:8px 20px 0}
+  .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .card .tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .card h3{font-size:1.28rem;margin:6px 0 8px}
+  .card p{color:#33475a}
+  .card .nums{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .nums b{display:block;font-size:1.35rem;color:var(--navy);line-height:1.1}
+  .card .nums span{font-size:.8rem;color:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+  .chip{font-size:.82rem;font-weight:600;background:var(--amber-soft);color:#7a5200;border:1px solid #f0d9a8;padding:4px 11px;border-radius:999px}
+  .chip.blue{background:#e8f1f9;color:#14486e;border-color:#c4d9ea}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .gallery img{width:100%;height:300px;object-fit:cover;object-position:center top;transition:transform .3s ease}
+  .gallery figure:hover img{transform:scale(1.02)}
+  .gallery figcaption{padding:14px 18px;font-size:.9rem;color:#33475a}
+  .gallery figcaption b{color:var(--navy)}
+  .gallery figure.wide{grid-column:1 / -1}
+  .gallery figure.wide img{height:340px}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin:10px 0 0;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 30px 18px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--amber);border:3px solid #fff;box-shadow:0 0 0 2px var(--amber)}
+  .tl-item.edu::before{background:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+  .tl-item .when{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .tl-item h3{font-size:1.18rem;margin:4px 0 2px}
+  .tl-item .org{font-weight:600;color:#33475a;margin-bottom:6px}
+  .tl-item ul{margin:6px 0 0;padding-left:20px;color:#33475a}
+  .tl-item ul li{margin-bottom:4px}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .skill-group{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .skill-group h3{font-size:1.08rem;margin-bottom:12px}
+  .skill-group h3::after{content:"";display:block;width:34px;height:3px;background:var(--amber);border-radius:2px;margin-top:8px}
+  .skill-group .chips{padding-top:0}
+
+  /* ---------- certificates ---------- */
+  .certs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cert{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .cert h3{color:#fff;font-size:1.15rem}
+  .cert .who{color:#ffd98a;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+  .cert p{color:#d7e3ee;margin-bottom:0}
+  .cert .pill{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px}
+
+  /* ---------- contact / footer ---------- */
+  footer{background:var(--navy);color:#fff;padding:56px 0 34px}
+  footer h2{color:#fff}
+  footer h2::after{content:"";display:block;width:56px;height:4px;background:var(--amber);border-radius:2px;margin-top:12px}
+  footer p.lead{color:#d7e3ee}
+  .contact-grid{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 30px}
+  .contact-grid a{color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:12px 18px;border-radius:12px;font-weight:600}
+  .contact-grid a:hover{background:rgba(255,255,255,.16)}
+  .contact-grid a small{display:block;font-weight:400;font-size:.8rem;color:#9db4c6}
+  footer .fine{border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:.85rem;color:#9db4c6;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* ---------- reveal + count-up (JS only) ---------- */
+  html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  html.js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none;transition:none}
+    *{transition:none !important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .stats-grid{grid-template-columns:1fr 1fr;gap:8px 0}
+    .stat:nth-child(3){border-left:none}
+    .cards,.gallery,.certs{grid-template-columns:1fr}
+    .gallery figure.wide{grid-column:auto}
+    .gallery figure.wide img{height:230px}
+    .skill-groups{grid-template-columns:1fr}
+    .card figure img{height:190px}
+    .gallery img{height:230px}
+  }
+  @media (max-width:640px){
+    nav.top .links{display:none}
+    section.block{padding:46px 0}
+    header.hero{min-height:88vh}
+    .btn{padding:12px 20px;font-size:.95rem}
+    .headshot{width:96px;height:96px}
+    .hero-id{gap:16px}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    nav.top{display:none}
+    header.hero{min-height:auto}
+    header.hero .hero-img{position:relative;height:260px}
+    html.js .reveal{opacity:1;transform:none}
+    section.block{padding:26px 0}
+    .card,.cert,.skill-group{box-shadow:none;break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">JAWAD AHMAD <span>— CIVIL ENGINEER</span></a>
+    <div class="links">
+      <a href="#results">Results</a>
+      <a href="#projects">Projects</a>
+      <a href="#drawings">Drawings</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="cv" href="Jawad-Ahmad-Resume.pdf">Download CV</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="cover.jpg" alt="TMA project — complete BIM model by Jawad Ahmad">
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="hero-id">
+      <img class="headshot" src="jawad-photo.jpg" alt="Jawad Ahmad" onerror="this.style.display='none'">
+      <div>
+        <span class="eyebrow">Civil Engineer &middot; BIM &amp; AI Research</span>
+        <h1>Jawad Ahmad</h1>
+        <p class="role">Civil Engineer — Structures, BIM &amp; AI-Driven Estimation</p>
+      </div>
+    </div>
+    <p class="lede">I model buildings in BIM, read their drawings with AI, and turn them into priced bills of quantities — validated at 97.03% cost accuracy against independently verified quantities.</p>
+    <div class="btnrow">
+      <a class="btn btn-amber" href="Jawad-Ahmad-Resume.pdf">Download Resume</a>
+      <a class="btn btn-ghost" href="mailto:jawad.ahmad.47752@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/jawad-ahmad-civil-engineer/">LinkedIn</a>
+    </div>
+    <p class="hero-credit">Cover: the TMA project — modelled completely in BIM by Jawad Ahmad.</p>
+  </div>
+</header>
+
+<section class="stats" id="results">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="num"><span data-target="97.03" data-decimals="2">97.03</span>%</div>
+        <div class="lbl">Total cost accuracy</div>
+        <div class="sub">verified quantities &middot; six-room evaluation, Faster R-CNN</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span data-target="89.54" data-decimals="2">89.54</span>%</div>
+        <div class="lbl">BOQ cost accuracy</div>
+        <div class="sub">106-room test set &middot; detection mAP50 0.794, YOLOv8s</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span data-target="1.08" data-decimals="2">1.08</span>s</div>
+        <div class="lbl">Processing time per room</div>
+        <div class="sub">99.96% less than 45 minutes by hand</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span data-target="144" data-decimals="0">144</span></div>
+        <div class="lbl">Revit drawings</div>
+        <div class="sub">author-modelled &middot; plus 1,000 computer-generated training drawings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <p class="kicker reveal">About</p>
+    <h2 class="sec reveal">Engineer first, researcher second</h2>
+    <p class="lead reveal">Civil Engineer (BE, GPA 3.79/4.00) with a Postgraduate Diploma in BIM &amp; Construction Management and hands-on experience in structural consultancy, AI-driven quantity and cost estimation, and BIM automation. I developed a validated AI estimation framework (YOLOv8 + EasyOCR) that scored 97.03% total cost accuracy against independently verified quantities and 89.54% across a 106-room test set, processing a room in 1.08 seconds against 45 minutes by hand.</p>
+    <p class="lead reveal">I am a Junior Engineer (Trainee) at the Directorate of Works, UET Peshawar, working on bills of quantities, tender packages and structural audits — and an experienced mathematics and physics educator.</p>
+  </div>
+</section>
+
+<section class="block alt" id="projects">
+  <div class="wrap">
+    <p class="kicker reveal">Projects</p>
+    <h2 class="sec reveal">What I have built</h2>
+    <p class="sec-intro reveal">Four strands of work: a structural analysis platform, a validated AI estimation system, a labelled structural-drawing dataset, and site tools engineers can carry in a pocket.</p>
+    <div class="cards">
+
+      <article class="card reveal">
+        <div class="body">
+          <span class="tag">Ongoing &middot; BIM Platform</span>
+          <h3>Terra — Unified Civil Engineering Platform</h3>
+          <p>Revit add-in running real gravity, seismic, wind and temperature analysis inside Revit, with animated results, built on the OpenSees engine; growing toward a standalone visual shell.</p>
+          <div class="chips">
+            <span class="chip blue">Revit</span><span class="chip blue">OpenSees</span><span class="chip blue">Seismic</span><span class="chip blue">Wind</span><span class="chip blue">Structural analysis</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="body">
+          <span class="tag">Final-Year Research &middot; 2024–2025</span>
+          <h3>AI-Based Quantity &amp; Cost Estimation System</h3>
+          <p>Automated framework replacing manual 2D drawing interpretation (YOLOv8 + EasyOCR + Market Rate System), with automated Excel BOQ generation using the Centre Line Method.</p>
+          <div class="nums">
+            <div><b>97.03%</b><span>cost accuracy, verified quantities</span></div>
+            <div><b>89.54%</b><span>BOQ accuracy, 106 rooms</span></div>
+            <div><b>1.08s</b><span>per room, vs 45 min by hand</span></div>
+          </div>
+          <p><strong>Research paper manuscript in preparation.</strong></p>
+          <div class="chips">
+            <span class="chip">YOLOv8</span><span class="chip">EasyOCR</span><span class="chip">Market Rate System</span><span class="chip">Centre Line Method</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <figure>
+          <img src="gs-columns-12.jpg" alt="S-103 Column layout / column &amp; beam plan — sample drawing set GS_0001, grey-structure research">
+          <figcaption>S-103 Column layout — sample drawing set GS_0001, grey-structure research.</figcaption>
+        </figure>
+        <div class="body">
+          <span class="tag">Research Programme &middot; 2026</span>
+          <h3>Grey-Structure Drawing Dataset</h3>
+          <p>Building a labelled dataset of 84 real structural drawings to train models that read grey-structure drawings; sample drawing sets produced with steel totals verified to the kilo.</p>
+          <div class="chips">
+            <span class="chip blue">Structural drawings</span><span class="chip blue">Annotation</span><span class="chip blue">BOQ / BBS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="body">
+          <span class="tag">Mobile &amp; Site Tools</span>
+          <h3>Heron Area Calculator &amp; CivilSite Pro</h3>
+          <p>Mobile survey calculator (Heron&rsquo;s formula plot area with unit conversions) and a site calculator for survey, quantities, steel weight and beam checks.</p>
+          <div class="chips">
+            <span class="chip">Survey</span><span class="chip">Quantities</span><span class="chip">Steel weight</span><span class="chip">Beam checks</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="drawings">
+  <div class="wrap">
+    <p class="kicker reveal">Drawings</p>
+    <h2 class="sec reveal">Selected drawing sheets</h2>
+    <p class="sec-intro reveal">Real sheets from my work — the TMA project I modelled completely in BIM, and sample sheets from the grey-structure research drawing set (GS_0001). These are research drawing sets, not for construction.</p>
+    <div class="gallery">
+      <figure class="reveal wide" id="tma-arch-fig">
+        <img src="tma-architectural.jpg" alt="TMA project — architectural drawing" onerror="document.getElementById('tma-arch-fig').style.display='none'">
+        <figcaption><b>TMA project — architectural drawing.</b> The architectural drawing of the TMA project (my LinkedIn cover). The structural BIM model of the same project is the cover image at the top of this page.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="gs-floorplan-03.jpg" alt="A-101 Ground floor plan — sample drawing set GS_0001, grey-structure research">
+        <figcaption><b>A-101 Ground floor plan.</b> Sample drawing set GS_0001, grey-structure research.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="gs-foundation-10.jpg" alt="S-101 Foundation plan — sample drawing set GS_0001, grey-structure research">
+        <figcaption><b>S-101 Foundation plan.</b> Sample drawing set GS_0001, grey-structure research.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="experience">
+  <div class="wrap">
+    <p class="kicker reveal">Experience &amp; Education</p>
+    <h2 class="sec reveal">Where I have worked &amp; studied</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="when">March 2026 — Present</span>
+        <h3>Junior Engineer (Trainee)</h3>
+        <p class="org">Directorate of Works, UET Peshawar</p>
+        <ul>
+          <li>Vetted and compiled high-value Bills of Quantities (BOQs), tender packages and technical specifications for institutional structural consultancy projects.</li>
+          <li>Partnered directly with the Sub-Divisional Officer (SDO) to audit structural engineering drawings, material estimates and statutory design compliance.</li>
+          <li>Administered commercial project workflows, verifying contractor measurement books (MB), interim evaluation reports and variation orders; drafted technical feasibility reports and official PC-1 engineering correspondence; digitised the department&rsquo;s contract matrix, significantly accelerating project approvals and consultancy deliverables.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">2024 — 2025</span>
+        <h3>Lead Researcher — AI-Based Quantity &amp; Cost Estimation System</h3>
+        <p class="org">Brains Institute, Peshawar</p>
+        <ul>
+          <li>Developed an automated framework to replace manual 2D drawing interpretation using YOLOv8 and EasyOCR.</li>
+          <li>Achieved 97.03% total cost accuracy against independently verified drawing-based quantities (six-room evaluation, Faster R-CNN).</li>
+          <li>Cut estimation time from 45 minutes by hand to 1.08 seconds per room (99.96% less).</li>
+          <li>Validated the framework on a 106-room test set: 89.54% BOQ cost accuracy with detection mAP50 0.794 (YOLOv8s); priced quantities against the Market Rate System (MRS).</li>
+          <li>Formulated the logic for automated Excel-based BOQ generation, focusing on the Centre Line Method and building ratios.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">2023 — Present</span>
+        <h3>Online Mathematics Instructor</h3>
+        <p class="org">Sakina School (US-Based, Remote)</p>
+        <ul>
+          <li>Delivering advanced mathematics instruction to US students for 3+ years, focusing on analytical problem-solving and American curriculum standards.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Sept 2025 — Feb 2026</span>
+        <h3>Physics Lecturer</h3>
+        <p class="org">Quaid-e-Azam Degree College, Peshawar</p>
+        <ul>
+          <li>Conducted physical classroom lectures for 6 months while maintaining parallel academic and research commitments.</li>
+          <li>Translated complex structural and mechanical physics principles into simplified concepts for engineering students.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">2021 — Present</span>
+        <h3>IT &amp; Networking Instructor</h3>
+        <p class="org">Al-Hassan Institute of English Language and Computer Science, Peshawar</p>
+        <ul>
+          <li>Provided 5 years of technical instruction in Python, HTML, CSS and JavaScript.</li>
+          <li>Taught foundational Networking and ICT modules to establish student proficiency in modern digital infrastructure.</li>
+        </ul>
+      </div>
+      <div class="tl-item edu reveal">
+        <span class="when">2021 — 2025</span>
+        <h3>BE — Civil Engineering</h3>
+        <p class="org">Brains Institute, Peshawar &middot; Cumulative GPA: 3.79 / 4.00</p>
+        <ul>
+          <li>Honours: awarded for excellence in AI-driven structural research and engineering design.</li>
+        </ul>
+      </div>
+      <div class="tl-item edu reveal">
+        <span class="when">2025 — 2026</span>
+        <h3>Postgraduate Diploma in BIM &amp; Construction Management</h3>
+        <p class="org">CanBIM, Brains Institute, Peshawar &middot; Completed 2026 (certificate awaited)</p>
+        <ul>
+          <li>Advanced 3D structural modelling, digital twin integration, and automation of construction workflows with construction management.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <p class="kicker reveal">Skills</p>
+    <h2 class="sec reveal">Software &amp; craft</h2>
+    <p class="sec-intro reveal">The tools I work with every day — structural software, BIM, programming, and the professional skills around them.</p>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h3>Software</h3>
+        <div class="chips">
+          <span class="chip blue">Revit</span><span class="chip blue">AutoCAD</span><span class="chip blue">Civil 3D</span><span class="chip blue">ETABS</span><span class="chip blue">SAP2000</span><span class="chip blue">OpenSees</span><span class="chip blue">Python</span><span class="chip blue">HTML</span><span class="chip blue">CSS</span><span class="chip blue">JavaScript</span><span class="chip blue">Blender</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Analysis &amp; Methods</h3>
+        <div class="chips">
+          <span class="chip">Structural Analysis</span><span class="chip">MOS/RCD Analysis</span><span class="chip">BIM Implementation</span><span class="chip">Data Analysis</span><span class="chip">AI Implementation</span><span class="chip">Automation</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Professional</h3>
+        <div class="chips">
+          <span class="chip">Quality Control</span><span class="chip">Quality Engineering</span><span class="chip">Communication</span><span class="chip">Leadership</span><span class="chip">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="certificates">
+  <div class="wrap">
+    <p class="kicker reveal">Certificates</p>
+    <h2 class="sec reveal">Credentials</h2>
+    <div class="certs" style="margin-top:26px">
+      <div class="cert reveal">
+        <span class="who">EC-Council &middot; NAVTTC &middot; 2025</span>
+        <h3>Computer Hacking and Digital Forensics (CHFI)</h3>
+        <p>Advanced proficiency in data integrity, digital forensics and secure information management.</p>
+        <span class="pill">Completed 2025</span>
+      </div>
+      <div class="cert reveal">
+        <span class="who">Pakistan Engineering Council</span>
+        <h3>Registered Engineer</h3>
+        <p>Application submitted; challan paid 7 December 2026; registration number awaited.</p>
+        <span class="pill">In progress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="kicker reveal" style="color:#ffd98a">Contact</p>
+    <h2 class="reveal">Let&rsquo;s build something</h2>
+    <p class="lead reveal">I am open to structural and BIM roles, research collaboration, and consultancy support. The fastest way to reach me is email or WhatsApp.</p>
+    <div class="contact-grid reveal">
+      <a href="tel:+923338612616"><small>Phone / WhatsApp</small>+92 333 8612616</a>
+      <a href="mailto:jawad.ahmad.47752@gmail.com"><small>Email</small>jawad.ahmad.47752@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jawad-ahmad-civil-engineer/"><small>LinkedIn</small>jawad-ahmad-civil-engineer</a>
+      <a href="Jawad-Ahmad-Resume.pdf"><small>Resume (PDF)</small>Download Resume</a>
+    </div>
+    <p class="reveal" style="color:#d7e3ee">Based in Phandu Bala, Peshawar, Pakistan.</p>
+    <div class="fine">
+      <span>&copy; 2026 Jawad Ahmad — Civil Engineer</span>
+      <span>Research drawings shown are not for construction.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Scroll-reveal: only hides content when JS runs (html.js is set in <head>). */
+  var revealEls = document.querySelectorAll('.reveal');
+  function showAll(){ for (var i=0;i<revealEls.length;i++) revealEls[i].classList.add('in'); }
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ ro.observe(el); });
+  } else { showAll(); }
+
+  /* Count-up stats: final values are already in the HTML, so no-JS still shows them. */
+  var nums = document.querySelectorAll('[data-target]');
+  function animateNum(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var dur = 1400, start = null;
+    function frame(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window && 'requestAnimationFrame' in window) {
+    var no = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { animateNum(e.target); no.unobserve(e.target); } });
+    }, {threshold: 0.4});
+    nums.forEach(function(el){ no.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
