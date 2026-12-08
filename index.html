@@ -35,10 +35,10 @@
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --navy:#0e2a44; --navy-2:#123653; --ink:#1c2b38; --muted:#5a6b7a;
+    --navy:#0b0e11; --navy-2:#161b20; --ink:#14181c; --muted:#5b656e;
     --paper:#f4f6f8; --card:#ffffff; --line:#dbe3ea; --amber:#d98a12;
     --amber-soft:#fdf3e0; --blue:#1f6fb2; --radius:14px;
-    --shadow:0 10px 30px rgba(14,42,68,.12);
+    --shadow:0 10px 30px rgba(11,14,17,.12);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -50,7 +50,7 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
   /* ---------- top nav ---------- */
-  nav.top{position:sticky;top:0;z-index:50;background:rgba(14,42,68,.96);backdrop-filter:blur(4px)}
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(11,14,17,.96);backdrop-filter:blur(4px)}
   nav.top .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
   nav.top .brand{color:#fff;font-weight:700;letter-spacing:.06em;text-decoration:none;font-size:1.02rem;white-space:nowrap}
   nav.top .brand span{color:var(--amber)}
@@ -63,11 +63,10 @@
 
   /* ---------- hero ---------- */
   header.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy)}
-  header.hero .hero-img{display:block;width:100%;height:auto;border-radius:var(--radius);margin-top:36px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   header.hero .wrap{position:relative;padding:88px 22px 60px;width:100%}
   .hero-id{display:flex;gap:22px;align-items:flex-start}
   .headshot{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(0,0,0,.45);flex:none;margin-top:6px}
-  .eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd98a;background:rgba(14,42,68,.55);border:1px solid rgba(255,217,138,.55);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd98a;background:rgba(11,14,17,.55);border:1px solid rgba(255,217,138,.55);padding:6px 12px;border-radius:999px;margin-bottom:16px}
   header.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-.01em;margin-bottom:.2rem;text-shadow:0 2px 18px rgba(0,0,0,.45)}
   header.hero .role{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:600;color:#ffd98a;margin-bottom:14px}
   header.hero .lede{max-width:640px;font-size:1.08rem;color:#eef4f8;margin-bottom:26px}
@@ -77,8 +76,6 @@
   .btn-amber{background:var(--amber);color:#201600;box-shadow:0 8px 22px rgba(217,138,18,.45)}
   .btn-ghost{border:2px solid rgba(255,255,255,.85);color:#fff}
   .btn-ghost:hover{background:rgba(255,255,255,.14)}
-  .hero-credit{margin-top:26px;font-size:.82rem;color:#c8d6e2}
-  .hero-credit a{color:#ffd98a}
 
   /* ---------- stats ---------- */
   section.stats{background:var(--navy);color:#fff;padding:44px 0}
@@ -101,14 +98,14 @@
   /* ---------- project cards ---------- */
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
-  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(14,42,68,.18)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,14,17,.18)}
   .card figure{margin:0}
   .card figure img{width:100%;height:220px;object-fit:cover;object-position:center top}
   .card figure figcaption{font-size:.8rem;color:var(--muted);padding:8px 20px 0}
   .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
   .card .tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
   .card h3{font-size:1.28rem;margin:6px 0 8px}
-  .card p{color:#33475a}
+  .card p{color:#2b3138}
   .card .nums{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .nums b{display:block;font-size:1.35rem;color:var(--navy);line-height:1.1}
   .card .nums span{font-size:.8rem;color:var(--muted)}
@@ -126,14 +123,14 @@
   .deliver>div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
   .deliver b{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:6px}
   .deliver b::after{content:"";display:block;width:30px;height:3px;background:var(--amber);border-radius:2px;margin-top:8px}
-  .deliver p{margin:0;color:#33475a;font-size:.95rem}
+  .deliver p{margin:0;color:#2b3138;font-size:.95rem}
 
   /* ---------- gallery ---------- */
   .gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .gallery img{width:100%;height:300px;object-fit:cover;object-position:center top;transition:transform .3s ease}
   .gallery figure:hover img{transform:scale(1.02)}
-  .gallery figcaption{padding:14px 18px;font-size:.9rem;color:#33475a}
+  .gallery figcaption{padding:14px 18px;font-size:.9rem;color:#2b3138}
   .gallery figcaption b{color:var(--navy)}
   .gallery figure.wide{grid-column:1 / -1}
   .gallery figure.wide img{height:340px}
@@ -141,7 +138,7 @@
 
   /* ---------- lightbox: click a gallery image to open it large ---------- */
   .gallery img{cursor:zoom-in}
-  .lightbox{position:fixed;inset:0;background:rgba(10,26,42,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:22px;cursor:zoom-out}
+  .lightbox{position:fixed;inset:0;background:rgba(11,14,17,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:22px;cursor:zoom-out}
   .lightbox.open{display:flex}
   .lightbox img{max-width:min(1100px,94vw);max-height:88vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55);cursor:zoom-out}
   .lightbox .lb-close{position:absolute;top:12px;right:22px;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer}
@@ -150,13 +147,13 @@
   /* ---------- videos ---------- */
   .videos{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:22px}
   .videos figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-  .videos video{width:100%;height:auto;display:block;background:#0e2a44}
-  .videos figcaption{padding:14px 18px;font-size:.9rem;color:#33475a}
+  .videos video{width:100%;height:auto;display:block;background:#000}
+  .videos figcaption{padding:14px 18px;font-size:.9rem;color:#2b3138}
   .videos figcaption b{color:var(--navy)}
 
   /* ---------- load path: scroll rail (wide screens only) ---------- */
   .loadrail{position:fixed;left:18px;top:50%;transform:translateY(-50%);height:260px;z-index:40;display:none;align-items:stretch;gap:10px;pointer-events:none}
-  .loadrail-line{position:relative;width:2px;background:rgba(18,54,83,.16);border-radius:2px}
+  .loadrail-line{position:relative;width:2px;background:rgba(11,14,17,.16);border-radius:2px}
   .loadrail-fill{position:absolute;top:0;left:0;width:100%;height:0%;background:var(--amber);border-radius:2px}
   .loadrail-dot{position:absolute;left:50%;top:0%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(217,138,18,.28)}
   .loadrail-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -173,8 +170,8 @@
   .tl-item.edu::before{background:var(--blue);box-shadow:0 0 0 2px var(--blue)}
   .tl-item .when{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
   .tl-item h3{font-size:1.18rem;margin:4px 0 2px}
-  .tl-item .org{font-weight:600;color:#33475a;margin-bottom:6px}
-  .tl-item ul{margin:6px 0 0;padding-left:20px;color:#33475a}
+  .tl-item .org{font-weight:600;color:#2b3138;margin-bottom:6px}
+  .tl-item ul{margin:6px 0 0;padding-left:20px;color:#2b3138}
   .tl-item ul li{margin-bottom:4px}
 
   /* ---------- skills ---------- */
@@ -242,7 +239,6 @@
   @media print{
     nav.top{display:none}
     header.hero{min-height:auto}
-    header.hero .hero-img{height:auto}
     html.js .reveal{opacity:1;transform:none}
     section.block{padding:26px 0}
     .card,.cert,.skill-group{box-shadow:none;break-inside:avoid}
@@ -286,8 +282,6 @@
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/jawad-ahmad-civil-engineer/">LinkedIn</a>
       <a class="btn btn-ghost" href="https://wa.me/923338612616">WhatsApp</a>
     </div>
-    <img class="hero-img" src="cover.jpg" alt="TMA project — complete BIM model by Jawad Ahmad">
-    <p class="hero-credit">Cover: the TMA project — modelled completely in BIM by Jawad Ahmad.</p>
   </div>
 </header>
 
@@ -385,7 +379,7 @@
     <div class="gallery">
       <figure class="reveal wide" id="tma-arch-fig">
         <img src="tma-architectural.jpg" alt="TMA project — architectural drawing" onerror="document.getElementById('tma-arch-fig').style.display='none'">
-        <figcaption><b>TMA project — architectural drawing.</b> The architectural drawing of the TMA project (my LinkedIn cover). The structural BIM model of the same project is the cover image at the top of this page.</figcaption>
+        <figcaption><b>TMA project — architectural drawing.</b> The architectural drawing of the TMA project (my LinkedIn cover).</figcaption>
       </figure>
       <figure class="reveal">
         <img src="bim-house-3d.jpg" alt="Two-storey house BIM model in Revit" loading="lazy">
@@ -424,7 +418,7 @@
         <figcaption><b>ETABS model — L2 plan.</b> The mosque frame in ETABS: grid, columns, beams and slab (study model).</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="heron-formula.jpg" alt="Heron's formula diagram: a triangle with sides a, b and c and the area formula" loading="lazy">
+        <img src="heron-formula.jpg?v=2" alt="Heron's formula diagram: a triangle with sides a, b and c and the area formula" loading="lazy">
         <figcaption><b>Heron&rsquo;s formula — plot area.</b> The formula behind the Heron Area Calculator: three measured sides give the plot area, with unit conversions. The app first checks the three sides form a valid triangle, then gives the area in the unit you pick. Three sides in, area out — the same maths the app runs on every plot.</figcaption>
       </figure>
       <figure class="reveal phone">
