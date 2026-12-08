@@ -24,7 +24,7 @@
   "address": {"@type": "PostalAddress", "addressLocality": "Peshawar", "addressCountry": "PK"},
   "alumniOf": {"@type": "EducationalOrganization", "name": "Brains Institute Peshawar"},
   "worksFor": {"@type": "Organization", "name": "Directorate of Works, UET Peshawar"},
-  "knowsAbout": ["Structural Engineering", "BIM", "Revit", "Civil 3D", "ETABS", "SAP2000", "Bill of Quantities", "Cost Estimation"],
+  "knowsAbout": ["Structural Engineering", "BIM", "Revit", "Civil 3D", "ETABS", "SAP2000", "OpenSees", "Python", "Bill of Quantities", "Cost Estimation"],
   "sameAs": [
     "https://www.linkedin.com/in/jawad-ahmad-civil-engineer/",
     "https://github.com/jawadahmad-csp"
@@ -35,7 +35,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --navy:#0b0e11; --navy-2:#161b20; --ink:#14181c; --muted:#5b656e;
+    --navy:#0b0e11; --navy-2:#161b20; --ink:#14181c; --muted:#45525e;
     --paper:#f4f6f8; --card:#ffffff; --line:#dbe3ea; --amber:#d98a12;
     --amber-soft:#fdf3e0; --blue:#1f6fb2; --radius:14px;
     --shadow:0 10px 30px rgba(11,14,17,.12);
@@ -53,7 +53,6 @@
   nav.top{position:sticky;top:0;z-index:50;background:rgba(11,14,17,.96);backdrop-filter:blur(4px)}
   nav.top .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
   nav.top .brand{color:#fff;font-weight:700;letter-spacing:.06em;text-decoration:none;font-size:1.02rem;white-space:nowrap}
-  nav.top .brand span{color:var(--amber)}
   nav.top .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
   nav.top .links a{color:#d7e3ee;text-decoration:none;font-size:.92rem;padding:8px 10px;border-radius:8px}
   nav.top .links a:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -63,9 +62,9 @@
 
   /* ---------- hero ---------- */
   header.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy)}
-  header.hero .wrap{position:relative;padding:88px 22px 60px;width:100%}
+  header.hero .wrap{position:relative;padding:76px 22px 48px;width:100%}
   .hero-id{display:flex;gap:22px;align-items:flex-start}
-  .headshot{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(0,0,0,.45);flex:none;margin-top:6px}
+  .headshot{width:148px;height:148px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(0,0,0,.45);flex:none;margin-top:6px}
   .eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd98a;background:rgba(11,14,17,.55);border:1px solid rgba(255,217,138,.55);padding:6px 12px;border-radius:999px;margin-bottom:16px}
   header.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-.01em;margin-bottom:.2rem;text-shadow:0 2px 18px rgba(0,0,0,.45)}
   header.hero .role{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:600;color:#ffd98a;margin-bottom:14px}
@@ -80,7 +79,7 @@
   /* ---------- sections ---------- */
   section.block{padding:64px 0}
   section.block.alt{background:#fff}
-  .kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  .kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8a5a00;margin-bottom:8px}
   h2.sec{font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:6px}
   h2.sec::after{content:"";display:block;width:56px;height:4px;background:var(--amber);border-radius:2px;margin-top:12px}
   .sec-intro{color:var(--muted);max-width:720px;margin-bottom:30px}
@@ -94,7 +93,7 @@
   .card figure img{width:100%;height:220px;object-fit:cover;object-position:center top}
   .card figure figcaption{font-size:.8rem;color:var(--muted);padding:8px 20px 0}
   .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-  .card .tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .card .tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a5a00}
   .card h3{font-size:1.28rem;margin:6px 0 8px}
   .card p{color:#2b3138}
   .card .nums{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -102,7 +101,6 @@
   .card .nums span{font-size:.8rem;color:var(--muted)}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
   .chip{font-size:.82rem;font-weight:600;background:var(--amber-soft);color:#7a5200;border:1px solid #f0d9a8;padding:4px 11px;border-radius:999px}
-  .chip.blue{background:#e8f1f9;color:#14486e;border-color:#c4d9ea}
 
   .card.featured{grid-column:1 / -1;border-top:4px solid var(--amber)}
   .card.featured .body{padding:26px 28px 28px}
@@ -134,18 +132,18 @@
   .lightbox img{max-width:min(1100px,94vw);max-height:88vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55);cursor:zoom-out}
   .lightbox .lb-close{position:absolute;top:12px;right:22px;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer}
   .gallery figure.model img{object-fit:contain;background:#e3dabf}
-  .gallery figure.pano img{object-fit:contain;background:#bcd6e8}
+  .gallery figure.wide.pano img{height:auto}
   .gallery figure.sheet img{object-fit:contain;background:#fff}
 
   /* ---------- videos ---------- */
-  .videos{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:22px}
+  .videos{display:grid;grid-template-columns:minmax(0,920px);justify-content:center;gap:22px}
   .videos figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .videos video{width:100%;height:auto;display:block;background:#000}
   .videos figcaption{padding:14px 18px;font-size:.9rem;color:#2b3138}
   .videos figcaption b{color:var(--navy)}
 
   /* ---------- load path: scroll rail (wide screens only) ---------- */
-  .loadrail{position:fixed;left:18px;top:50%;transform:translateY(-50%);height:260px;z-index:40;display:none;align-items:stretch;gap:10px;pointer-events:none}
+  .loadrail{position:fixed;left:26px;top:50%;transform:translateY(-50%);height:260px;z-index:40;display:none;align-items:stretch;gap:10px;pointer-events:none}
   .loadrail-line{position:relative;width:2px;background:rgba(11,14,17,.16);border-radius:2px}
   .loadrail-fill{position:absolute;top:0;left:0;width:100%;height:0%;background:var(--amber);border-radius:2px}
   .loadrail-dot{position:absolute;left:50%;top:0%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(217,138,18,.28)}
@@ -161,21 +159,21 @@
   .tl-item:last-child{padding-bottom:0}
   .tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--amber);border:3px solid #fff;box-shadow:0 0 0 2px var(--amber)}
   .tl-item.edu::before{background:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-  .tl-item .when{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .tl-item .when{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a5a00}
   .tl-item h3{font-size:1.18rem;margin:4px 0 2px}
   .tl-item .org{font-weight:600;color:#2b3138;margin-bottom:6px}
   .tl-item ul{margin:6px 0 0;padding-left:20px;color:#2b3138}
   .tl-item ul li{margin-bottom:4px}
 
   /* ---------- skills ---------- */
-  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
   .skill-group{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
   .skill-group h3{font-size:1.08rem;margin-bottom:12px}
   .skill-group h3::after{content:"";display:block;width:34px;height:3px;background:var(--amber);border-radius:2px;margin-top:8px}
   .skill-group .chips{padding-top:0}
 
   /* ---------- certificates ---------- */
-  .certs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .certs{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
   .cert{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
   .cert:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,14,17,.35)}
   .cert h3{color:#fff;font-size:1.15rem}
@@ -189,10 +187,10 @@
   footer h2::after{content:"";display:block;width:56px;height:4px;background:var(--amber);border-radius:2px;margin-top:12px}
   footer p.lead{color:#d7e3ee}
   .contact-grid{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 30px}
-  .contact-grid a{color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:12px 18px;border-radius:12px;font-weight:600}
+  .contact-grid a{flex:1 1 200px;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:12px 18px;border-radius:12px;font-weight:600}
   .contact-grid a:hover{background:rgba(255,255,255,.16)}
-  .contact-grid a small{display:block;font-weight:400;font-size:.8rem;color:#9db4c6}
-  footer .fine{border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:.85rem;color:#9db4c6;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .contact-grid a small{display:block;font-weight:400;font-size:.8rem;color:#bccbd8}
+  footer .fine{border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:.85rem;color:#bccbd8;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
   /* ---------- back to top ---------- */
   .totop{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--navy);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s ease,background .2s ease}
@@ -231,7 +229,7 @@
     section[id],footer[id]{scroll-margin-top:104px}
     section.block{padding:46px 0}
     .btn{padding:12px 20px;font-size:.95rem}
-    .headshot{width:96px;height:96px}
+    .headshot{width:110px;height:110px}
     .hero-id{gap:16px}
   }
 
@@ -250,7 +248,7 @@
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="#top">JAWAD AHMAD <span>— CIVIL ENGINEER</span></a>
+    <a class="brand" href="#top">JAWAD AHMAD</a>
     <div class="links">
       <a href="#about">About</a>
       <a href="#education">Education</a>
@@ -307,7 +305,7 @@
       </div>
       <div>
         <b>Structural analysis</b>
-        <p>Gravity, seismic, wind and temperature analysis in ETABS, SAP2000 and OpenSees — inside Revit with Terra, my structural analysis platform.</p>
+        <p>Gravity, seismic, wind and temperature analysis — in ETABS, SAP2000 and OpenSees, and inside Revit with Terra, my structural analysis platform.</p>
       </div>
       <div>
         <b>Priced BOQs</b>
@@ -379,7 +377,7 @@
           <h3>Terra — Unified Civil Engineering Platform</h3>
           <p>Revit add-in running real gravity, seismic, wind and temperature analysis inside Revit, with animated results, built on the OpenSees engine; growing toward a standalone visual shell.</p>
           <div class="chips">
-            <span class="chip blue">Revit</span><span class="chip blue">OpenSees</span><span class="chip blue">Seismic</span><span class="chip blue">Wind</span><span class="chip blue">Structural analysis</span>
+            <span class="chip">Revit</span><span class="chip">OpenSees</span><span class="chip">Seismic</span><span class="chip">Wind</span><span class="chip">Structural analysis</span>
           </div>
         </div>
       </article>
@@ -425,11 +423,11 @@
   <div class="wrap">
     <p class="kicker reveal">Drawings</p>
     <h2 class="sec reveal">Selected drawing sheets</h2>
-    <p class="sec-intro reveal">Sheets and models from my work — the TMA project I modelled completely in BIM, my BIM diploma house project, and a Civil 3D road design.</p>
+    <p class="sec-intro reveal">Sheets and models from my work — the TMA project, my BIM diploma house project, and a Civil 3D road design.</p>
     <div class="gallery">
       <figure class="reveal wide pano" id="tma-arch-fig">
         <img src="tma-architectural.jpg" alt="TMA project — architectural render" loading="lazy" onerror="document.getElementById('tma-arch-fig').style.display='none'">
-        <figcaption><b>TMA project — architectural render.</b> The TMA project, modelled completely in BIM.</figcaption>
+        <figcaption><b>TMA project — architectural render.</b> A two-storey brick building with a central courtyard.</figcaption>
       </figure>
       <figure class="reveal">
         <img src="bim-house-3d.jpg?v=2" alt="Two-storey house BIM model in Revit" loading="lazy">
@@ -440,7 +438,7 @@
         <figcaption><b>Two-storey house — massing model.</b> The same house as a plain massing model in Revit — PGD BIM &amp; Construction Management.</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="bim-house-structure.jpg" alt="Structural frame of the house in Revit" loading="lazy">
+        <img src="bim-house-structure.jpg?v=2" alt="Structural frame of the house in Revit" loading="lazy">
         <figcaption><b>Structural frame.</b> The house structure in Revit — columns, beams and slabs, PGD BIM &amp; Construction Management.</figcaption>
       </figure>
       <figure class="reveal">
@@ -487,9 +485,9 @@
         <img src="civilsite-pro-irregular.jpg?v=2" alt="CivilSite Pro irregular plots screen: shoelace from coordinates and triangulation from taped triangles" loading="lazy">
         <figcaption><b>CivilSite Pro — irregular plots.</b> Two routes for the same plot: shoelace from coordinates and triangulation from taped triangles. Both answers are shown, and any disagreement is flagged, never hidden. A crossed (bow-tie) corner order is highlighted on the drawing and refused.</figcaption>
       </figure>
-      <figure class="reveal phone">
+      <figure class="reveal phone wide">
         <img src="civilsite-pro-summary.jpg?v=2" alt="CivilSite Pro summary screen: plot total in sq ft, sq m, gaj, marla, kanal and acre" loading="lazy">
-        <figcaption><b>CivilSite Pro — summary.</b> Today&rsquo;s totals carried from the other tabs in canonical units — area in sq ft, volume in m&sup3;, steel in kg — and converted once, at display. Editing a line replaces it; it is never counted twice. Calculation assistance only — a licensed engineer must check and approve any design, and official land records govern legal boundaries.</figcaption>
+        <figcaption><b>CivilSite Pro — summary.</b> The summary tab: totals from the other tabs in canonical units — area in sq ft, volume in m&sup3;, steel in kg — and converted once, at display. Editing a line replaces it; it is never counted twice. Calculation assistance only — a licensed engineer must check and approve any design, and official land records govern legal boundaries.</figcaption>
       </figure>
     </div>
   </div>
@@ -571,7 +569,7 @@
       <div class="skill-group reveal">
         <h3>Software</h3>
         <div class="chips">
-          <span class="chip blue">Revit</span><span class="chip blue">AutoCAD</span><span class="chip blue">Civil 3D</span><span class="chip blue">ETABS</span><span class="chip blue">SAP2000</span><span class="chip blue">OpenSees</span><span class="chip blue">Python</span><span class="chip blue">HTML</span><span class="chip blue">CSS</span><span class="chip blue">JavaScript</span><span class="chip blue">Blender</span>
+          <span class="chip">Revit</span><span class="chip">AutoCAD</span><span class="chip">Civil 3D</span><span class="chip">ETABS</span><span class="chip">SAP2000</span><span class="chip">OpenSees</span><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Blender</span>
         </div>
       </div>
       <div class="skill-group reveal">
@@ -639,12 +637,13 @@
   <div class="wrap">
     <p class="kicker reveal" style="color:#ffd98a">Contact</p>
     <h2 class="reveal">Let&rsquo;s build something</h2>
-    <p class="lead reveal">I am open to structural engineering and BIM roles, research collaboration, and consultancy support. The fastest way to reach me is email or WhatsApp.</p>
+    <p class="lead reveal">I am open to structural engineering and BIM roles, research collaboration, and consultancy support — including relocation for the right role. The fastest way to reach me is email or WhatsApp.</p>
     <div class="contact-grid reveal">
       <a href="tel:+923159297928"><small>Phone</small>+92 315 9297928</a>
       <a href="https://wa.me/923338612616"><small>WhatsApp</small>+92 333 8612616</a>
       <a href="mailto:jawad.ahmad.47752@gmail.com"><small>Email</small>jawad.ahmad.47752@gmail.com</a>
       <a href="https://www.linkedin.com/in/jawad-ahmad-civil-engineer/"><small>LinkedIn</small>jawad-ahmad-civil-engineer</a>
+      <a href="https://github.com/jawadahmad-csp"><small>GitHub</small>jawadahmad-csp</a>
       <a href="Jawad-Ahmad-Resume.pdf"><small>Resume (PDF)</small>Download Resume</a>
     </div>
     <p class="reveal" style="color:#d7e3ee">Based in Phandu Bala, Peshawar, Pakistan.</p>
