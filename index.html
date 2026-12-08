@@ -31,6 +31,7 @@
   ]
 }
 </script>
+
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
@@ -61,10 +62,9 @@
   section[id],footer[id]{scroll-margin-top:72px}
 
   /* ---------- hero ---------- */
-  header.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
-  header.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-  header.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,42,.25) 0%,rgba(10,26,42,.55) 55%,rgba(10,26,42,.92) 100%)}
-  header.hero .wrap{position:relative;padding:90px 22px 64px;width:100%}
+  header.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy)}
+  header.hero .hero-img{display:block;width:100%;height:auto;border-radius:var(--radius);margin-top:36px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  header.hero .wrap{position:relative;padding:88px 22px 60px;width:100%}
   .hero-id{display:flex;gap:22px;align-items:flex-start}
   .headshot{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(0,0,0,.45);flex:none;margin-top:6px}
   .eyebrow{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd98a;background:rgba(14,42,68,.55);border:1px solid rgba(255,217,138,.55);padding:6px 12px;border-radius:999px;margin-bottom:16px}
@@ -138,6 +138,13 @@
   .gallery figure.wide{grid-column:1 / -1}
   .gallery figure.wide img{height:340px}
   .gallery figure.phone img{height:560px;object-fit:contain;background:#eef1f4}
+
+  /* ---------- lightbox: click a gallery image to open it large ---------- */
+  .gallery img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(10,26,42,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:22px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1100px,94vw);max-height:88vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55);cursor:zoom-out}
+  .lightbox .lb-close{position:absolute;top:12px;right:22px;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer}
   .gallery figure.model img{object-fit:contain;background:#e3dabf}
 
   /* ---------- videos ---------- */
@@ -226,7 +233,6 @@
     .gallery figure.model img{height:320px}
     section[id],footer[id]{scroll-margin-top:104px}
     section.block{padding:46px 0}
-    header.hero{min-height:88vh}
     .btn{padding:12px 20px;font-size:.95rem}
     .headshot{width:96px;height:96px}
     .hero-id{gap:16px}
@@ -236,7 +242,7 @@
   @media print{
     nav.top{display:none}
     header.hero{min-height:auto}
-    header.hero .hero-img{position:relative;height:260px}
+    header.hero .hero-img{height:auto}
     html.js .reveal{opacity:1;transform:none}
     section.block{padding:26px 0}
     .card,.cert,.skill-group{box-shadow:none;break-inside:avoid}
@@ -264,8 +270,6 @@
 </nav>
 
 <header class="hero" id="top">
-  <img class="hero-img" src="cover.jpg" alt="TMA project — complete BIM model by Jawad Ahmad">
-  <div class="shade"></div>
   <div class="wrap">
     <div class="hero-id">
       <img class="headshot" src="jawad-photo.jpg" alt="Jawad Ahmad" onerror="this.style.display='none'">
@@ -282,6 +286,7 @@
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/jawad-ahmad-civil-engineer/">LinkedIn</a>
       <a class="btn btn-ghost" href="https://wa.me/923338612616">WhatsApp</a>
     </div>
+    <img class="hero-img" src="cover.jpg" alt="TMA project — complete BIM model by Jawad Ahmad">
     <p class="hero-credit">Cover: the TMA project — modelled completely in BIM by Jawad Ahmad.</p>
   </div>
 </header>
@@ -361,7 +366,7 @@
         <div class="body">
           <span class="tag">Mobile &amp; Site Tools</span>
           <h3>Heron Area Calculator &amp; CivilSite Pro</h3>
-          <p>Mobile survey calculator (Heron&rsquo;s formula plot area with unit conversions) and a site calculator for survey, quantities, steel weight and beam checks.</p>
+          <p>Mobile survey calculator (Heron&rsquo;s formula plot area with unit conversions) and a site calculator for survey, quantities, steel weight and beam checks. CivilSite Pro works fully offline, no account — data stays on the phone.</p>
           <div class="chips">
             <span class="chip">Survey</span><span class="chip">Quantities</span><span class="chip">Steel weight</span><span class="chip">Beam checks</span>
           </div>
@@ -420,27 +425,27 @@
       </figure>
       <figure class="reveal">
         <img src="heron-formula.jpg" alt="Heron's formula diagram: a triangle with sides a, b and c and the area formula" loading="lazy">
-        <figcaption><b>Heron&rsquo;s formula — plot area.</b> The formula behind the Heron Area Calculator: three measured sides give the plot area, with unit conversions. The app first checks the three sides form a valid triangle.</figcaption>
+        <figcaption><b>Heron&rsquo;s formula — plot area.</b> The formula behind the Heron Area Calculator: three measured sides give the plot area, with unit conversions. The app first checks the three sides form a valid triangle, then gives the area in the unit you pick. Three sides in, area out — the same maths the app runs on every plot.</figcaption>
       </figure>
       <figure class="reveal phone">
-        <img src="heron-area-app.jpg" alt="Heron Area app on a phone: three side inputs in feet, result units and calculate button" loading="lazy">
-        <figcaption><b>Heron Area app.</b> The survey tool itself: enter three sides, pick the result unit — sq ft, marla, kanal, acre — and it checks the triangle before it calculates.</figcaption>
+        <img src="heron-area-app.jpg?v=2" alt="Heron Area app on a phone: three side inputs in feet, result units and calculate button" loading="lazy">
+        <figcaption><b>Heron Area app.</b> The survey tool itself. Enter the three measured sides of a triangle in feet, metres, yards or inches — the app checks the sides form a valid triangle before it calculates. Pick the result unit: sq ft, sq m, gaj, marla, kanal or acre, with the marla size you choose (272.25, 250 or 225 sq ft) printed on every result. Split any plot into triangles, add them up, and the total is the plot.</figcaption>
       </figure>
       <figure class="reveal phone">
-        <img src="civilsite-pro-app.jpg" alt="CivilSite Pro app on a phone: survey plots with rectangular plot length and width inputs" loading="lazy">
-        <figcaption><b>CivilSite Pro app.</b> Survey, quantities, steel, design and summary in one app — plots, triangles, quadrilaterals and irregular plots, with the marla basis printed on every result.</figcaption>
+        <img src="civilsite-pro-app.jpg?v=2" alt="CivilSite Pro app on a phone: survey plots with rectangular plot length and width inputs" loading="lazy">
+        <figcaption><b>CivilSite Pro app.</b> Survey, quantities, steel, design and summary in one app. Plots, triangles, quadrilaterals, regular polygons, irregular plots and curved shapes — lengths in feet or metres, and every result prints its marla basis, so a marla figure is never read without knowing which marla it is. Fully offline, no account — data stays on the phone.</figcaption>
       </figure>
       <figure class="reveal phone">
-        <img src="civilsite-pro-polygons.jpg" alt="CivilSite Pro regular polygons screen: number of sides, side length, apothem and circumradius" loading="lazy">
-        <figcaption><b>CivilSite Pro — regular polygons.</b> One screen for every regular polygon: pick the number of sides, enter one side. The apothem ends at the middle of a side, the circumradius at a corner — never swapped.</figcaption>
+        <img src="civilsite-pro-polygons.jpg?v=2" alt="CivilSite Pro regular polygons screen: number of sides, side length, apothem and circumradius" loading="lazy">
+        <figcaption><b>CivilSite Pro — regular polygons.</b> One screen for every regular polygon: pick the number of sides, enter one side. The apothem ends at the middle of a side, the circumradius at a corner — the app never swaps them, because swapping overstates the area. Quick picks for pentagon, hexagon, octagon and dodecagon.</figcaption>
       </figure>
       <figure class="reveal phone">
-        <img src="civilsite-pro-irregular.jpg" alt="CivilSite Pro irregular plots screen: shoelace from coordinates and triangulation from taped triangles" loading="lazy">
-        <figcaption><b>CivilSite Pro — irregular plots.</b> Two routes for the same plot: shoelace from coordinates and triangulation from taped triangles. Both are shown; a disagreement is flagged, never hidden.</figcaption>
+        <img src="civilsite-pro-irregular.jpg?v=2" alt="CivilSite Pro irregular plots screen: shoelace from coordinates and triangulation from taped triangles" loading="lazy">
+        <figcaption><b>CivilSite Pro — irregular plots.</b> Two routes for the same plot: shoelace from coordinates and triangulation from taped triangles. Both answers are shown, and any disagreement is flagged, never hidden. A crossed (bow-tie) corner order is highlighted on the drawing and refused.</figcaption>
       </figure>
       <figure class="reveal phone">
-        <img src="civilsite-pro-summary.jpg" alt="CivilSite Pro summary screen: plot total in sq ft, sq m, gaj, marla, kanal and acre" loading="lazy">
-        <figcaption><b>CivilSite Pro — summary.</b> Today&rsquo;s totals carried from the other tabs, converted once at display. Calculation assistance only — a licensed engineer must check and approve any design.</figcaption>
+        <img src="civilsite-pro-summary.jpg?v=2" alt="CivilSite Pro summary screen: plot total in sq ft, sq m, gaj, marla, kanal and acre" loading="lazy">
+        <figcaption><b>CivilSite Pro — summary.</b> Today&rsquo;s totals carried from the other tabs in canonical units — area in sq ft, volume in m&sup3;, steel in kg — and converted once, at display. Editing a line replaces it; it is never counted twice. Calculation assistance only — a licensed engineer must check and approve any design, and official land records govern legal boundaries.</figcaption>
       </figure>
     </div>
   </div>
@@ -597,6 +602,11 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+  <span class="lb-close" id="lbClose" aria-hidden="true">&times;</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -632,6 +642,16 @@
     }, {threshold: 0.4});
     nums.forEach(function(el){ no.observe(el); });
   }
+  /* Lightbox: click a gallery image to open it large; click anywhere or press Esc to close. */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+  if (lb && lbImg) {
+    document.querySelectorAll('.gallery img').forEach(function(im){
+      im.addEventListener('click', function(){ lbImg.src = im.src; lbImg.alt = im.alt; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function(){ lb.classList.remove('open'); lbImg.src = ''; });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { lb.classList.remove('open'); lbImg.src = ''; } });
+  }
+
   /* Load path: a dot travels down the rail as you scroll, like a load moving down the building. */
   var rail = document.getElementById('loadrail');
   if (rail) {
