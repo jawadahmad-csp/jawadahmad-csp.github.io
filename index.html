@@ -139,6 +139,13 @@
   .gallery figure.wide img{height:340px}
   .gallery figure.model img{object-fit:contain;background:#e3dabf}
 
+  /* ---------- videos ---------- */
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .videos figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .videos video{width:100%;height:auto;display:block;background:#0e2a44}
+  .videos figcaption{padding:14px 18px;font-size:.9rem;color:#33475a}
+  .videos figcaption b{color:var(--navy)}
+
   /* ---------- building rises (scroll animation) ---------- */
   .rise-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
   .rise svg{width:100%;height:auto;display:block}
@@ -201,7 +208,7 @@
   @media (max-width:860px){
     .stats-grid{grid-template-columns:1fr 1fr;gap:8px 0}
     .stat:nth-child(3){border-left:none}
-    .cards,.gallery,.certs{grid-template-columns:1fr}
+    .cards,.gallery,.videos,.certs{grid-template-columns:1fr}
     .gallery figure.wide{grid-column:auto}
     .gallery figure.wide img{height:230px}
     .skill-groups{grid-template-columns:1fr}
@@ -246,6 +253,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#drawings">Drawings</a>
+      <a href="#videos">Videos</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#certificates">Certificates</a>
@@ -453,6 +461,24 @@
       <figure class="reveal">
         <img src="civil3d-plan-profile.jpg" alt="Road plan and profile sheet in Civil 3D" loading="lazy">
         <figcaption><b>Road plan and profile.</b> Plan and profile sheet produced in Civil 3D.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="videos">
+  <div class="wrap">
+    <p class="kicker reveal">Project videos</p>
+    <h2 class="sec reveal">The work, moving</h2>
+    <p class="sec-intro reveal">A 4D construction simulation and a rendered walkthrough — the same projects as the drawings above.</p>
+    <div class="videos">
+      <figure class="reveal">
+        <video controls preload="metadata" playsinline poster="house-timeliner-poster.jpg" src="house-timeliner.mp4"></video>
+        <figcaption><b>4D construction simulation.</b> Navisworks TimeLiner of the two-storey house — the frame rises day by day. PGD BIM &amp; Construction Management.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video controls preload="metadata" playsinline poster="qamar-project-poster.jpg" src="qamar-project.mp4"></video>
+        <figcaption><b>Courtyard house walkthrough.</b> Rendered flythrough of the Qamar Zaman project — single-storey house with courtyard and gate.</figcaption>
       </figure>
     </div>
   </div>
