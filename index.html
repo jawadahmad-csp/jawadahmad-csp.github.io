@@ -137,6 +137,7 @@
   .gallery figcaption b{color:var(--navy)}
   .gallery figure.wide{grid-column:1 / -1}
   .gallery figure.wide img{height:340px}
+  .gallery figure.model img{object-fit:contain;background:#e3dabf}
 
   /* ---------- timeline ---------- */
   .timeline{position:relative;margin:10px 0 0;padding-left:34px}
@@ -204,6 +205,7 @@
     nav.top .links a{white-space:nowrap}
     nav.top .brand{font-size:.92rem}
     nav.top .cv{padding:7px 12px;font-size:.85rem}
+    .gallery figure.model img{height:320px}
     section[id],footer[id]{scroll-margin-top:104px}
     section.block{padding:46px 0}
     header.hero{min-height:88vh}
@@ -356,7 +358,7 @@
         <img src="bim-house-3d.jpg" alt="Two-storey house BIM model in Revit" loading="lazy">
         <figcaption><b>Two-storey house — BIM model.</b> Revit model from my PGD BIM &amp; Construction Management diploma project.</figcaption>
       </figure>
-      <figure class="reveal">
+      <figure class="reveal model">
         <img src="bim-house-mass.jpg" alt="Two-storey house massing model in Revit" loading="lazy">
         <figcaption><b>Two-storey house — massing model.</b> The same house as a plain massing model in Revit — PGD BIM &amp; Construction Management.</figcaption>
       </figure>
