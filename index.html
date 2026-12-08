@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jawad Ahmad — Civil Engineer</title>
-<meta name="description" content="Jawad Ahmad — Civil Engineer (BE, GPA 3.79/4.00) with a Postgraduate Diploma in BIM & Construction Management. AI-driven quantity and cost estimation, structural consultancy and BIM automation.">
+<meta name="description" content="Jawad Ahmad — Civil Engineer (BE, GPA 3.79/4.00). Priced bills of quantities and quantity estimation from drawings, validated at 97.03% cost accuracy. BIM, structural consultancy and AI-driven estimation.">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
@@ -88,6 +88,18 @@
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
   .chip{font-size:.82rem;font-weight:600;background:var(--amber-soft);color:#7a5200;border:1px solid #f0d9a8;padding:4px 11px;border-radius:999px}
   .chip.blue{background:#e8f1f9;color:#14486e;border-color:#c4d9ea}
+
+  .card.featured{grid-column:1 / -1;border-top:4px solid var(--amber)}
+  .card.featured .body{padding:26px 28px 28px}
+  .card.featured h3{font-size:1.45rem}
+  .card.featured .nums{max-width:640px}
+
+  /* ---------- what I deliver ---------- */
+  .deliver{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .deliver>div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .deliver b{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:6px}
+  .deliver b::after{content:"";display:block;width:30px;height:3px;background:var(--amber);border-radius:2px;margin-top:8px}
+  .deliver p{margin:0;color:#33475a;font-size:.95rem}
 
   /* ---------- gallery ---------- */
   .gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -185,7 +197,7 @@
   <div class="wrap">
     <a class="brand" href="#top">JAWAD AHMAD <span>— CIVIL ENGINEER</span></a>
     <div class="links">
-      <a href="#results">Results</a>
+      <a href="#results">BOQ Results</a>
       <a href="#projects">Projects</a>
       <a href="#drawings">Drawings</a>
       <a href="#experience">Experience</a>
@@ -203,12 +215,12 @@
     <div class="hero-id">
       <img class="headshot" src="jawad-photo.jpg" alt="Jawad Ahmad" onerror="this.style.display='none'">
       <div>
-        <span class="eyebrow">Civil Engineer &middot; BIM &amp; AI Research</span>
+        <span class="eyebrow">Civil Engineer &middot; BOQs, Estimation &amp; BIM</span>
         <h1>Jawad Ahmad</h1>
-        <p class="role">Civil Engineer — Structures, BIM &amp; AI-Driven Estimation</p>
+        <p class="role">Civil Engineer — BOQs, Quantity Estimation &amp; BIM</p>
       </div>
     </div>
-    <p class="lede">I model buildings in BIM, read their drawings with AI, and turn them into priced bills of quantities — validated at 97.03% cost accuracy against independently verified quantities.</p>
+    <p class="lede">I turn drawings into priced bills of quantities — with AI reading the drawings and an engineer checking every line. Validated at 97.03% cost accuracy against independently verified quantities.</p>
     <div class="btnrow">
       <a class="btn btn-amber" href="Jawad-Ahmad-Resume.pdf">Download Resume</a>
       <a class="btn btn-ghost" href="mailto:jawad.ahmad.47752@gmail.com">Get in touch</a>
@@ -248,9 +260,23 @@
 <section class="block" id="about">
   <div class="wrap">
     <p class="kicker reveal">About</p>
-    <h2 class="sec reveal">Engineer first, researcher second</h2>
-    <p class="lead reveal">Civil Engineer (BE, GPA 3.79/4.00) with a Postgraduate Diploma in BIM &amp; Construction Management and hands-on experience in structural consultancy, AI-driven quantity and cost estimation, and BIM automation. I developed a validated AI estimation framework (YOLOv8 + EasyOCR) that scored 97.03% total cost accuracy against independently verified quantities and 89.54% across a 106-room test set, processing a room in 1.08 seconds against 45 minutes by hand.</p>
-    <p class="lead reveal">I am a Junior Engineer (Trainee) at the Directorate of Works, UET Peshawar, working on bills of quantities, tender packages and structural audits — and an experienced mathematics and physics educator.</p>
+    <h2 class="sec reveal">BOQs first — priced from drawings, checked by an engineer</h2>
+    <p class="lead reveal">Quantity surveyor and civil engineer (BE, GPA 3.79/4.00) with a Postgraduate Diploma in BIM &amp; Construction Management. I prepare priced bills of quantities from drawings — by hand at UET&rsquo;s Directorate of Works, and with a validated AI framework (YOLOv8 + EasyOCR) that scored 97.03% total cost accuracy against independently verified quantities and 89.54% across a 106-room test set, processing a room in 1.08 seconds against 45 minutes by hand.</p>
+    <p class="lead reveal">I am a Junior Engineer (Trainee) at the Directorate of Works, UET Peshawar, working on bills of quantities, tender packages and structural audits — with structural modelling and BIM automation behind the estimates.</p>
+    <div class="deliver reveal">
+      <div>
+        <b>Priced BOQs</b>
+        <p>Complete, priced bills of quantities from architectural and structural drawings — quantities by the Centre Line Method, rates from the Market Rate System.</p>
+      </div>
+      <div>
+        <b>Tender packages</b>
+        <p>BOQs, technical specifications and measurement checks for institutional consultancy projects — vetted, compiled and ready for tender.</p>
+      </div>
+      <div>
+        <b>Estimates, engineer-checked</b>
+        <p>AI reads the drawings in seconds; I verify every quantity before it becomes a BOQ. The final numbers are always an engineer&rsquo;s responsibility.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -258,23 +284,12 @@
   <div class="wrap">
     <p class="kicker reveal">Projects</p>
     <h2 class="sec reveal">What I have built</h2>
-    <p class="sec-intro reveal">Four strands of work: a structural analysis platform, a validated AI estimation system, a labelled structural-drawing dataset, and site tools engineers can carry in a pocket.</p>
+    <p class="sec-intro reveal">Estimation first: a validated AI BOQ system, a structural analysis platform, a labelled structural-drawing dataset, and site tools engineers can carry in a pocket.</p>
     <div class="cards">
 
-      <article class="card reveal">
+      <article class="card reveal" featured">
         <div class="body">
-          <span class="tag">Ongoing &middot; BIM Platform</span>
-          <h3>Terra — Unified Civil Engineering Platform</h3>
-          <p>Revit add-in running real gravity, seismic, wind and temperature analysis inside Revit, with animated results, built on the OpenSees engine; growing toward a standalone visual shell.</p>
-          <div class="chips">
-            <span class="chip blue">Revit</span><span class="chip blue">OpenSees</span><span class="chip blue">Seismic</span><span class="chip blue">Wind</span><span class="chip blue">Structural analysis</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="body">
-          <span class="tag">Final-Year Research &middot; 2024–2025</span>
+          <span class="tag">Flagship &middot; BOQ &amp; Estimation</span>
           <h3>AI-Based Quantity &amp; Cost Estimation System</h3>
           <p>Automated framework replacing manual 2D drawing interpretation (YOLOv8 + EasyOCR + Market Rate System), with automated Excel BOQ generation using the Centre Line Method.</p>
           <div class="nums">
@@ -285,6 +300,17 @@
           <p><strong>Research paper manuscript in preparation.</strong></p>
           <div class="chips">
             <span class="chip">YOLOv8</span><span class="chip">EasyOCR</span><span class="chip">Market Rate System</span><span class="chip">Centre Line Method</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="body">
+          <span class="tag">Ongoing &middot; BIM Platform</span>
+          <h3>Terra — Unified Civil Engineering Platform</h3>
+          <p>Revit add-in running real gravity, seismic, wind and temperature analysis inside Revit, with animated results, built on the OpenSees engine; growing toward a standalone visual shell.</p>
+          <div class="chips">
+            <span class="chip blue">Revit</span><span class="chip blue">OpenSees</span><span class="chip blue">Seismic</span><span class="chip blue">Wind</span><span class="chip blue">Structural analysis</span>
           </div>
         </div>
       </article>
@@ -455,7 +481,7 @@
   <div class="wrap">
     <p class="kicker reveal" style="color:#ffd98a">Contact</p>
     <h2 class="reveal">Let&rsquo;s build something</h2>
-    <p class="lead reveal">I am open to structural and BIM roles, research collaboration, and consultancy support. The fastest way to reach me is email or WhatsApp.</p>
+    <p class="lead reveal">I am open to quantity surveying, BOQ and estimation roles, BIM work, research collaboration, and consultancy support. The fastest way to reach me is email or WhatsApp.</p>
     <div class="contact-grid reveal">
       <a href="tel:+923338612616"><small>Phone / WhatsApp</small>+92 333 8612616</a>
       <a href="mailto:jawad.ahmad.47752@gmail.com"><small>Email</small>jawad.ahmad.47752@gmail.com</a>
