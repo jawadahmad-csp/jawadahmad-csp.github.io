@@ -2970,7 +2970,7 @@ function canvasPos(canvas, e) {
   var ctx = cv.getContext("2d"); ctx.scale(1.5,1.5); var W = 960, H = 600;
   var slider = document.getElementById("cranePos");
   var readout = document.getElementById("craneReadout");
-  var trolleyX = W * 0.22, prevTX = trolleyX, angle = 0, avel = 0;
+  var trolleyX = W * 0.22, trolleyVel = 0, angle = 0, avel = 0;
   var cable = 300, cableTarget = 300, landed = false, gustAmp = 0, panelMass = 1;
   window.__labScen.crane = function (name) {
     landed = false; angle = 0; avel = 0; cableTarget = 300; slider.value = 22;
@@ -2981,14 +2981,20 @@ function canvasPos(canvas, e) {
   var TARGET = { x: W * 0.72, w: 150 };
   function draw() {
     var wantX = slider.value / 100 * W;
-    prevTX = trolleyX;
-    trolleyX += (wantX - trolleyX) * 0.14;
-    var trolleyAcc = (trolleyX - prevTX);
+    /* Trolley moves like a real crane: limited speed and acceleration,
+       so the panel swings as a damped pendulum instead of looping. */
+    var desiredVel = Math.max(-3.4, Math.min(3.4, (wantX - trolleyX) * 0.08));
+    var prevVel = trolleyVel;
+    trolleyVel += Math.max(-0.09, Math.min(0.09, desiredVel - trolleyVel));
+    var trolleyAcc = trolleyVel - prevVel;
+    trolleyX += trolleyVel;
     if (!landed && !reduced) {
       var g = 0.0038;
-      avel += (-g * Math.sin(angle) - trolleyAcc * 0.00055 / panelMass +
+      avel += (-g * Math.sin(angle) - trolleyAcc / 300 * Math.cos(angle) / panelMass +
         (gustAmp ? Math.sin(performance.now() / 620) * gustAmp : 0)) * (300 / cable);
-      avel *= 0.996; angle += avel;
+      avel *= 0.994; angle += avel;
+      if (angle > 1.15) { angle = 1.15; avel *= -0.35; }
+      if (angle < -1.15) { angle = -1.15; avel *= -0.35; }
     }
     cable += (cableTarget - cable) * 0.06;
     var hookX = trolleyX + Math.sin(angle) * cable;
