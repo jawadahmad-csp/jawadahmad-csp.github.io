@@ -1,0 +1,17 @@
+# Engr Jawad Ahmad — Structural Engineer in BIM
+
+> Engr Jawad Ahmad is a PEC Registered Engineer (RE) – Civil Engineering and structural engineer in BIM based in Peshawar, Pakistan. Junior Engineer (Trainee), Directorate of Works, UET Peshawar. BS Civil Engineering, Brains Institute Peshawar, CGPA 3.79/4.00. Tools: Revit, ETABS, SAP2000, Civil 3D.
+
+## Key pages
+- [Homepage](https://jawadahmad-csp.github.io/): Interactive portfolio with cinematic intro, draggable ID card and 11 Structural Lab simulations (SAMPLE, for learning).
+- [About Engr Jawad Ahmad](https://jawadahmad-csp.github.io/about.html): Biography, facts, education, registration, contact and FAQ.
+- [Projects](https://jawadahmad-csp.github.io/projects.html): Structural/BIM projects including Terra software in development.
+- [Structural Lab](https://jawadahmad-csp.github.io/structural-lab.html): The 11 interactive engineering concept simulations explained.
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/jawad-ahmad-civil-engineer/)
+- [GitHub](https://github.com/jawadahmad-csp)
+
+## Contact
+- Email: jawad.ahmad.47752@gmail.com
+- WhatsApp: +92 333 8612616
