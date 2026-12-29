@@ -915,4 +915,74 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(t&&/earthquake|seismic|shake/i.test(t.textContent||''))window.curtainQuake()});
 })();
 </script>
+<style id="mode-hint-style">
+.mode-hint{position:fixed;z-index:120;max-width:min(320px,calc(100vw - 24px));
+  background:#470a11;color:#f6ecdd;border:1.5px solid #c9a86a;border-radius:16px;
+  padding:14px 42px 14px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45);
+  font:600 .95rem/1.45 "Segoe UI",Roboto,Arial,sans-serif;
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .45s ease,transform .45s ease}
+html[data-theme="evening"] .mode-hint{background:#17171c;color:#f5f5f7;
+  border-color:#ff7a1a}
+.mode-hint.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.mode-hint small{display:block;font-weight:500;opacity:.85;margin-top:2px}
+.mode-hint .mh-arrow{position:absolute;top:-26px;left:var(--arrow-x,50%);
+  width:2px;height:24px;margin-left:-1px;background:#c9a86a}
+html[data-theme="evening"] .mode-hint .mh-arrow{background:#ff7a1a}
+.mode-hint .mh-arrow::before{content:"";position:absolute;top:-9px;left:50%;
+  transform:translateX(-50%);border:6px solid transparent;
+  border-bottom:9px solid #c9a86a;border-top:0}
+html[data-theme="evening"] .mode-hint .mh-arrow::before{border-bottom-color:#ff7a1a}
+.mode-hint.below .mh-arrow{top:auto;bottom:-26px}
+.mode-hint.below .mh-arrow::before{top:auto;bottom:-9px;
+  border-bottom:0;border-top:9px solid #c9a86a}
+html[data-theme="evening"] .mode-hint.below .mh-arrow::before{border-top-color:#ff7a1a}
+.mode-hint .mh-close{position:absolute;top:6px;right:6px;width:32px;height:32px;
+  border-radius:50%;border:1px solid rgba(246,236,221,.45);background:transparent;
+  color:inherit;font-size:1rem;line-height:1;cursor:pointer}
+.mode-hint .mh-close:focus-visible{outline:3px solid #ffa04d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.mode-hint{transition:none;transform:none}}
+</style>
+<script id="mode-hint-script">(function(){
+ try{
+  var KEY='jawad-mode-hint-v1';
+  if(localStorage.getItem('jawad-theme-v2'))return; /* already switches modes */
+  var seen=null;try{seen=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  var now=Date.now();
+  if(seen&&seen.done)return;
+  if(seen&&seen.count>=2)return;
+  if(seen&&now-seen.at<3*24*60*60*1000)return; /* gentle reminder after 3 days, max twice */
+  var btn=document.getElementById('themeSwitch');if(!btn)return;
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(){
+   if(document.querySelector('.mode-hint'))return;
+   var r=btn.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight)return;
+   var t=document.createElement('div');t.className='mode-hint';t.setAttribute('role','status');
+   t.innerHTML='<span class="mh-arrow" aria-hidden="true"></span>Switch White / Dark mode here<small>Tap the highlighted button above.</small><button class="mh-close" type="button" aria-label="Dismiss mode hint">&times;</button>';
+   document.body.appendChild(t);
+   var w=t.offsetWidth,h=t.offsetHeight;
+   var left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2));
+   var below=r.bottom+34+h>innerHeight&&r.top>h+40;
+   t.style.left=left+'px';
+   t.style.top=(below?r.top-h-34:r.bottom+34)+'px';
+   if(below)t.classList.add('below');
+   t.style.setProperty('--arrow-x',Math.max(18,Math.min(w-18,r.left+r.width/2-left))+'px');
+   btn.style.outline='3px solid '+(document.documentElement.getAttribute('data-theme')==='evening'?'#ff7a1a':'#c9a86a');
+   btn.style.outlineOffset='3px';
+   requestAnimationFrame(function(){t.classList.add('show')});
+   try{localStorage.setItem(KEY,JSON.stringify({count:(seen?seen.count:0)+1,at:now}))}catch(e){}
+   var gone=false;
+   function hide(done){
+    if(gone)return;gone=true;t.classList.remove('show');btn.style.outline='';btn.style.outlineOffset='';
+    if(done){try{localStorage.setItem(KEY,JSON.stringify({done:true,at:Date.now()}))}catch(e){}}
+    setTimeout(function(){t.remove()},reduced?0:500);
+   }
+   t.querySelector('.mh-close').addEventListener('click',function(){hide(true)});
+   btn.addEventListener('click',function(){hide(true)},{once:true});
+   setTimeout(function(){hide(false)},7500);
+  }
+  setTimeout(show,2600);
+ }catch(e){}
+})();</script>
 </body></html>
