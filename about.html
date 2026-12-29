@@ -776,7 +776,24 @@ html[data-theme="evening"] .theme-switch{border-color:rgba(255,255,255,.22);
 html[data-theme="evening"] .theme-switch .dot{background:#0a0a0c;
   box-shadow:inset -3px 0 0 #ff7a1a}
 </style>
-</head><body><div class="wrap">
+<style id="complete-portrait-about-size">
+.orbit.complete-portrait{width:240px;height:300px;margin:6px auto 22px;position:relative}
+.orbit.complete-portrait::before{inset:-12px;border-radius:38px}
+.orbit.complete-portrait::after{inset:-24px;border-radius:44px}
+.orbit.complete-portrait .cp-frame img.portrait{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+</style><style id="complete-portrait-style">
+.complete-portrait{--rx:0deg;--ry:0deg;--px:50%;--py:50%;--tx:0px;--ty:0px;--glare:0;perspective:900px;touch-action:pan-y;cursor:grab;outline:none}
+.complete-portrait:active{cursor:grabbing}
+.complete-portrait .cp-frame{position:absolute;inset:0;border-radius:30px;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(1.015);transform-style:preserve-3d;box-shadow:calc(var(--tx)*-1.4) 26px 55px rgba(0,0,0,.38),0 0 0 1px rgba(201,168,106,.45);transition:box-shadow .35s ease;will-change:transform;background:#e9e2d8}
+.complete-portrait .cp-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.09) translate(var(--tx),var(--ty));transition:opacity .5s ease,filter .5s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.complete-portrait .cp-glare{position:absolute;inset:-20%;pointer-events:none;opacity:var(--glare);background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.42),rgba(255,255,255,.12) 32%,transparent 58%);mix-blend-mode:screen;transition:opacity .3s ease;z-index:3}
+.complete-portrait .cp-shine{position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.20) 48%,transparent 62%);transform:translateX(calc((var(--pxn,0)*70%)));opacity:var(--glare)}
+.complete-portrait .ring{border-radius:34px;transform:translate(calc(var(--tx)*1.8),calc(var(--ty)*1.8));transition:transform .25s ease-out}
+.complete-portrait .ring.r2{border-radius:40px}
+.complete-portrait:focus-visible .cp-frame{box-shadow:0 0 0 3px var(--gold,#c9a86a),0 26px 55px rgba(0,0,0,.38)}
+html[data-theme="dark"] .complete-portrait .cp-frame,body.dark .complete-portrait .cp-frame{background:#17171c}
+@media (prefers-reduced-motion:reduce){.complete-portrait .cp-frame,.complete-portrait .cp-frame img,.complete-portrait .ring{transform:none!important;transition:none!important}.complete-portrait .cp-glare,.complete-portrait .cp-shine{display:none}}
+</style></head><body><div class="wrap">
 <nav aria-label="Main"><a class="brand" href="/">ENGR JAWAD <span>AHMAD</span></a><a href="/">Home</a><a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="structural-lab.html">Structural Lab</a><button class="theme-switch" id="themeSwitch" type="button" aria-pressed="false" aria-label="Switch between white palette and dark original design"><span class="dot" aria-hidden="true"></span><span class="lbl">White</span></button></nav>
 <main>
 <section class="hero reveal">
@@ -800,7 +817,7 @@ html[data-theme="evening"] .theme-switch .dot{background:#0a0a0c;
 </div>
 </div>
 <aside class="card portrait-card reveal">
-<div class="orbit"><img class="portrait" src="jawad-ahmad-professional-portrait.svg" alt="Engr Jawad Ahmad in a three-piece suit, structural engineer in BIM, Peshawar, Pakistan" width="210" height="210"></div>
+<div class="orbit complete-portrait" tabindex="0" role="img" aria-label="Complete portrait of Engr Jawad Ahmad in a three-piece suit. Move mouse or finger over it, or use arrow keys."><div class="cp-frame"><img class="portrait" src="jawad-ahmad-complete-portrait.svg" alt="Complete portrait of Engr Jawad Ahmad in a three-piece suit, structural engineer in BIM, Peshawar, Pakistan" width="880" height="1100"><span class="cp-glare" aria-hidden="true"></span><span class="cp-shine" aria-hidden="true"></span></div></div>
 <h2 style="margin:0">Engr Jawad Ahmad</h2>
 <p style="color:var(--muted);margin:6px 0 18px">PEC Registered Engineer (RE) – Civil Engineering</p>
 <div class="fact"><b>NAME</b><span>Jawad Ahmad (Engr Jawad Ahmad)</span></div>
@@ -955,4 +972,49 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
  if(t&&/earthquake|seismic|shake/i.test(t.textContent||''))window.curtainQuake()});
 })();
 </script>
-</body></html>
+<script id="complete-portrait-script">
+(function(){
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.complete-portrait').forEach(function(el){
+  var frame=el.querySelector('.cp-frame'); if(!frame)return;
+  var tx=0,ty=0,cx=0,cy=0,raf=null,active=false;
+  function render(){
+   cx+=(tx-cx)*0.14; cy+=(ty-cy)*0.14;
+   el.style.setProperty('--ry',(cx*15).toFixed(2)+'deg');
+   el.style.setProperty('--rx',(-cy*13).toFixed(2)+'deg');
+   el.style.setProperty('--tx',(cx*-9).toFixed(1)+'px');
+   el.style.setProperty('--ty',(cy*-7).toFixed(1)+'px');
+   el.style.setProperty('--px',((cx+0.5)*100).toFixed(1)+'%');
+   el.style.setProperty('--py',((cy+0.5)*100).toFixed(1)+'%');
+   el.style.setProperty('--pxn',cx.toFixed(3));
+   if(Math.abs(tx-cx)>0.001||Math.abs(ty-cy)>0.001){raf=requestAnimationFrame(render)}
+   else{raf=null; if(!active){cx=0;cy=0;el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--tx','0px');el.style.setProperty('--ty','0px')}}
+  }
+  function kick(){if(!raf&&!reduced)raf=requestAnimationFrame(render)}
+  function move(e){
+   var r=el.getBoundingClientRect(); if(!r.width)return;
+   tx=Math.max(-0.5,Math.min(0.5,(e.clientX-r.left)/r.width-0.5));
+   ty=Math.max(-0.5,Math.min(0.5,(e.clientY-r.top)/r.height-0.5));
+   active=true; el.style.setProperty('--glare','1'); kick();
+  }
+  function leave(){active=false;tx=0;ty=0;el.style.setProperty('--glare','0');kick()}
+  el.addEventListener('pointermove',move,{passive:true});
+  el.addEventListener('pointerdown',move,{passive:true});
+  el.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')leave()},{passive:true});
+  el.addEventListener('pointerleave',leave,{passive:true});
+  el.addEventListener('pointercancel',leave,{passive:true});
+  el.addEventListener('focus',function(){tx=0.22;ty=-0.14;active=true;el.style.setProperty('--glare','1');kick()});
+  el.addEventListener('blur',leave);
+  el.addEventListener('keydown',function(e){
+   var step=0.14,used=true;
+   if(e.key==='ArrowLeft')tx=Math.max(-0.5,tx-step);
+   else if(e.key==='ArrowRight')tx=Math.min(0.5,tx+step);
+   else if(e.key==='ArrowUp')ty=Math.max(-0.5,ty-step);
+   else if(e.key==='ArrowDown')ty=Math.min(0.5,ty+step);
+   else if(e.key==='Escape')leave();
+   else used=false;
+   if(used){e.preventDefault();active=true;el.style.setProperty('--glare','1');kick()}
+  });
+ });
+})();
+</script></body></html>
