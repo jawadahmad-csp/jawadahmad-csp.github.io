@@ -782,17 +782,41 @@ html[data-theme="evening"] .theme-switch .dot{background:#0a0a0c;
 .orbit.complete-portrait::after{inset:-24px;border-radius:44px}
 .orbit.complete-portrait .cp-frame img.portrait{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
 </style><style id="complete-portrait-style">
-.complete-portrait{--rx:0deg;--ry:0deg;--px:50%;--py:50%;--tx:0px;--ty:0px;--glare:0;perspective:900px;touch-action:pan-y;cursor:grab;outline:none}
+/* Rectangular complete portrait, next-level interaction. No oval/circle/orange mask. */
+.complete-portrait{--rx:0deg;--ry:0deg;--px:50%;--py:50%;--tx:0px;--ty:0px;--mx:0px;--my:0px;--glare:0;--zoom:1.035;--angle:0deg;--scroll:0px;--cp-accent:#7a1220;--cp-accent2:#2f4834;--cp-glow:rgba(122,18,32,.34);position:relative;perspective:1100px;touch-action:pan-y;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent}
+html[data-theme="evening"] .complete-portrait{--cp-accent:#ff7a1a;--cp-accent2:#ffa04d;--cp-glow:rgba(255,122,26,.38)}
 .complete-portrait:active{cursor:grabbing}
-.complete-portrait .cp-frame{position:absolute;inset:0;border-radius:30px;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(1.015);transform-style:preserve-3d;box-shadow:calc(var(--tx)*-1.4) 26px 55px rgba(0,0,0,.38),0 0 0 1px rgba(201,168,106,.45);transition:box-shadow .35s ease;will-change:transform;background:#e9e2d8}
-.complete-portrait .cp-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.09) translate(var(--tx),var(--ty));transition:opacity .5s ease,filter .5s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.complete-portrait .cp-glare{position:absolute;inset:-20%;pointer-events:none;opacity:var(--glare);background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.42),rgba(255,255,255,.12) 32%,transparent 58%);mix-blend-mode:screen;transition:opacity .3s ease;z-index:3}
-.complete-portrait .cp-shine{position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.20) 48%,transparent 62%);transform:translateX(calc((var(--pxn,0)*70%)));opacity:var(--glare)}
-.complete-portrait .ring{border-radius:34px;transform:translate(calc(var(--tx)*1.8),calc(var(--ty)*1.8));transition:transform .25s ease-out}
-.complete-portrait .ring.r2{border-radius:40px}
-.complete-portrait:focus-visible .cp-frame{box-shadow:0 0 0 3px var(--gold,#c9a86a),0 26px 55px rgba(0,0,0,.38)}
-html[data-theme="dark"] .complete-portrait .cp-frame,body.dark .complete-portrait .cp-frame{background:#17171c}
-@media (prefers-reduced-motion:reduce){.complete-portrait .cp-frame,.complete-portrait .cp-frame img,.complete-portrait .ring{transform:none!important;transition:none!important}.complete-portrait .cp-glare,.complete-portrait .cp-shine{display:none}}
+.complete-portrait::after{display:none!important;content:none!important}
+.complete-portrait canvas#xray,.complete-portrait img.blueprint{display:none!important}
+.complete-portrait .cp-stage{position:absolute;inset:0;transform:translateY(var(--scroll));transform-style:preserve-3d;opacity:0;transition:opacity .9s ease}
+.complete-portrait.cp-in .cp-stage{opacity:1}
+.complete-portrait .cp-blueprint{position:absolute;inset:-16px;border-radius:32px;border:1px solid color-mix(in srgb,var(--cp-accent2) 45%,transparent);background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--cp-accent2) 13%,transparent) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--cp-accent2) 13%,transparent) 0 1px,transparent 1px 26px);transform:translate(calc(var(--tx)*2.2),calc(var(--ty)*2.2)) translateZ(-46px);pointer-events:none}
+.complete-portrait .cp-glow{position:absolute;inset:6% -4% -3%;border-radius:36px;background:radial-gradient(60% 60% at var(--px) var(--py),var(--cp-glow),transparent 72%);filter:blur(22px);opacity:calc(.45 + var(--glare)*.55);transform:translate(calc(var(--tx)*-1.6),calc(var(--ty)*-1.6)) translateZ(-70px);pointer-events:none}
+.complete-portrait .cp-frame{position:absolute;inset:0;border-radius:24px;overflow:hidden;transform:translate(var(--mx),var(--my)) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;background:#e9e2d8;box-shadow:calc(var(--tx)*-2.2) 30px 60px rgba(0,0,0,.34),0 0 0 1px color-mix(in srgb,var(--cp-accent) 38%,transparent);will-change:transform}
+html[data-theme="evening"] .complete-portrait .cp-frame{background:#17171c}
+.complete-portrait .cp-frame::before{content:"";position:absolute;inset:0;border-radius:24px;padding:2px;background:conic-gradient(from var(--angle) at var(--px) var(--py),transparent 0deg,color-mix(in srgb,var(--cp-accent) 92%,white) 42deg,transparent 96deg,transparent 180deg,color-mix(in srgb,var(--cp-accent2) 85%,white) 226deg,transparent 282deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:calc(.35 + var(--glare)*.65);pointer-events:none;z-index:5}
+.complete-portrait .cp-frame img,.complete-portrait .cp-frame img.portrait{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 18%;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;transform:scale(var(--zoom)) translate(var(--tx),var(--ty));transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.complete-portrait.cp-active{--zoom:1.10}
+.complete-portrait .cp-depth{position:absolute;inset:0;border-radius:24px;pointer-events:none;z-index:2;background:linear-gradient(calc(115deg + var(--ry)),transparent 55%,rgba(0,0,0,.20));opacity:var(--glare)}
+.complete-portrait .cp-glare{position:absolute;inset:-25%;pointer-events:none;opacity:var(--glare);background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.40),rgba(255,255,255,.10) 34%,transparent 60%);mix-blend-mode:screen;z-index:3}
+.complete-portrait .cp-shine{position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 49%,transparent 64%);transform:translateX(calc(var(--pxn,0)*75%));opacity:var(--glare)}
+.complete-portrait .cp-pulse{position:absolute;inset:0;border-radius:24px;border:2px solid var(--cp-accent);opacity:0;pointer-events:none;z-index:6}
+.complete-portrait.cp-pulse-on .cp-pulse{animation:cpPulse .65s ease-out}
+@keyframes cpPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.07)}}
+.complete-portrait .ring{border-radius:30px!important;animation:none!important;transform:translate(calc(var(--tx)*1.7),calc(var(--ty)*1.7));pointer-events:none}
+.complete-portrait .ring.r2{border-radius:38px!important;transform:translate(calc(var(--tx)*-1.2),calc(var(--ty)*-1.2))}
+.complete-portrait .ring i{display:none}
+.orbit.complete-portrait::before,.orbit.complete-portrait::after{animation:none!important;border-radius:32px;transform:translate(calc(var(--tx)*1.7),calc(var(--ty)*1.7));pointer-events:none}
+.orbit.complete-portrait::after{border-radius:40px;transform:translate(calc(var(--tx)*-1.2),calc(var(--ty)*-1.2))}
+.complete-portrait:focus-visible .cp-frame{box-shadow:0 0 0 3px var(--cp-accent),0 30px 60px rgba(0,0,0,.34)}
+.cp-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(8,6,6,.88);backdrop-filter:blur(10px);padding:22px}
+.cp-lightbox.open{display:flex}
+.cp-lightbox figure{margin:0;max-width:min(92vw,560px);animation:cpZoomIn .45s cubic-bezier(.2,.8,.25,1)}
+.cp-lightbox img{width:100%;height:auto;max-height:86vh;object-fit:contain;border-radius:24px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.cp-lightbox figcaption{color:#f5efe4;text-align:center;font-size:.92rem;margin-top:14px;letter-spacing:.04em}
+.cp-lightbox button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.10);color:#fff;font-size:22px;cursor:pointer}
+@keyframes cpZoomIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.complete-portrait .cp-stage,.complete-portrait .cp-frame,.complete-portrait .cp-frame img,.complete-portrait .ring,.complete-portrait .cp-blueprint,.complete-portrait .cp-glow{transform:none!important;transition:none!important;animation:none!important}.complete-portrait .cp-glare,.complete-portrait .cp-shine,.complete-portrait .cp-depth{display:none}.cp-lightbox figure{animation:none}}
 </style></head><body><div class="wrap">
 <nav aria-label="Main"><a class="brand" href="/">ENGR JAWAD <span>AHMAD</span></a><a href="/">Home</a><a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="structural-lab.html">Structural Lab</a><button class="theme-switch" id="themeSwitch" type="button" aria-pressed="false" aria-label="Switch between white palette and dark original design"><span class="dot" aria-hidden="true"></span><span class="lbl">White</span></button></nav>
 <main>
@@ -817,7 +841,7 @@ html[data-theme="dark"] .complete-portrait .cp-frame,body.dark .complete-portrai
 </div>
 </div>
 <aside class="card portrait-card reveal">
-<div class="orbit complete-portrait" tabindex="0" role="img" aria-label="Complete portrait of Engr Jawad Ahmad in a three-piece suit. Move mouse or finger over it, or use arrow keys."><div class="cp-frame"><img class="portrait" src="jawad-ahmad-complete-portrait.svg" alt="Complete portrait of Engr Jawad Ahmad in a three-piece suit, structural engineer in BIM, Peshawar, Pakistan" width="880" height="1100"><span class="cp-glare" aria-hidden="true"></span><span class="cp-shine" aria-hidden="true"></span></div></div>
+<div class="orbit complete-portrait" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Complete portrait of Engr Jawad Ahmad in a three-piece suit. Move mouse or finger over it, drag to tilt, tap to enlarge, or use arrow keys and Enter."><div class="cp-stage"><span class="cp-blueprint" aria-hidden="true"></span><span class="cp-glow" aria-hidden="true"></span><div class="cp-frame"><img class="portrait" src="jawad-ahmad-complete-portrait.svg" alt="Complete portrait of Engr Jawad Ahmad in a three-piece suit, structural engineer in BIM, Peshawar, Pakistan" width="880" height="1100"><span class="cp-depth" aria-hidden="true"></span><span class="cp-glare" aria-hidden="true"></span><span class="cp-shine" aria-hidden="true"></span><span class="cp-pulse" aria-hidden="true"></span></div></div></div>
 <h2 style="margin:0">Engr Jawad Ahmad</h2>
 <p style="color:var(--muted);margin:6px 0 18px">PEC Registered Engineer (RE) – Civil Engineering</p>
 <div class="fact"><b>NAME</b><span>Jawad Ahmad (Engr Jawad Ahmad)</span></div>
@@ -975,35 +999,64 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
 <script id="complete-portrait-script">
 (function(){
  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var lb=null,lastFocus=null;
+ function lightbox(src,alt){
+  if(!lb){lb=document.createElement('div');lb.className='cp-lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Complete portrait of Jawad Ahmad');
+   lb.innerHTML='<button type="button" aria-label="Close portrait">&times;</button><figure><img alt=""><figcaption>Jawad Ahmad — PEC Registered Engineer (RE) – Civil Engineering</figcaption></figure>';
+   document.body.appendChild(lb);
+   lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='BUTTON')closeLb()});
+   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+  }
+  var im=lb.querySelector('img');im.src=src;im.alt=alt||'';
+  lastFocus=document.activeElement;lb.classList.add('open');
+  var b=lb.querySelector('button');if(b)b.focus();
+ }
+ function closeLb(){if(lb)lb.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
  document.querySelectorAll('.complete-portrait').forEach(function(el){
-  var frame=el.querySelector('.cp-frame'); if(!frame)return;
-  var tx=0,ty=0,cx=0,cy=0,raf=null,active=false;
+  var frame=el.querySelector('.cp-frame');if(!frame)return;
+  var img=frame.querySelector('img');
+  var tx=0,ty=0,cx=0,cy=0,vx=0,vy=0,raf=null,active=false,dragging=false,downX=0,downY=0,downT=0,moved=0,angle=0,lastMove=0;
   function render(){
-   cx+=(tx-cx)*0.14; cy+=(ty-cy)*0.14;
-   el.style.setProperty('--ry',(cx*15).toFixed(2)+'deg');
-   el.style.setProperty('--rx',(-cy*13).toFixed(2)+'deg');
-   el.style.setProperty('--tx',(cx*-9).toFixed(1)+'px');
-   el.style.setProperty('--ty',(cy*-7).toFixed(1)+'px');
+   /* spring physics with inertia */
+   vx=(vx+(tx-cx)*0.085)*0.78; vy=(vy+(ty-cy)*0.085)*0.78;
+   cx+=vx; cy+=vy; angle=(angle+1.6)%360;
+   el.style.setProperty('--ry',(cx*17).toFixed(2)+'deg');
+   el.style.setProperty('--rx',(-cy*14).toFixed(2)+'deg');
+   el.style.setProperty('--tx',(cx*-10).toFixed(1)+'px');
+   el.style.setProperty('--ty',(cy*-8).toFixed(1)+'px');
+   el.style.setProperty('--mx',(cx*7).toFixed(1)+'px');
+   el.style.setProperty('--my',(cy*5).toFixed(1)+'px');
    el.style.setProperty('--px',((cx+0.5)*100).toFixed(1)+'%');
    el.style.setProperty('--py',((cy+0.5)*100).toFixed(1)+'%');
    el.style.setProperty('--pxn',cx.toFixed(3));
-   if(Math.abs(tx-cx)>0.001||Math.abs(ty-cy)>0.001){raf=requestAnimationFrame(render)}
-   else{raf=null; if(!active){cx=0;cy=0;el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--tx','0px');el.style.setProperty('--ty','0px')}}
+   el.style.setProperty('--angle',angle.toFixed(1)+'deg');
+   var settled=Math.abs(tx-cx)<0.0008&&Math.abs(ty-cy)<0.0008&&Math.abs(vx)<0.0008&&Math.abs(vy)<0.0008;
+   if(!settled||active){raf=requestAnimationFrame(render)}
+   else{raf=null;cx=tx;cy=ty;if(!active){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--tx','0px');el.style.setProperty('--ty','0px');el.style.setProperty('--mx','0px');el.style.setProperty('--my','0px')}}
   }
   function kick(){if(!raf&&!reduced)raf=requestAnimationFrame(render)}
-  function move(e){
-   var r=el.getBoundingClientRect(); if(!r.width)return;
-   tx=Math.max(-0.5,Math.min(0.5,(e.clientX-r.left)/r.width-0.5));
-   ty=Math.max(-0.5,Math.min(0.5,(e.clientY-r.top)/r.height-0.5));
-   active=true; el.style.setProperty('--glare','1'); kick();
+  function setFromEvent(e){
+   var r=el.getBoundingClientRect();if(!r.width)return;
+   var nx=Math.max(-0.5,Math.min(0.5,(e.clientX-r.left)/r.width-0.5));
+   var ny=Math.max(-0.5,Math.min(0.5,(e.clientY-r.top)/r.height-0.5));
+   var now=performance.now();
+   if(dragging&&lastMove){vx+=(nx-tx)*0.35;vy+=(ny-ty)*0.35}
+   lastMove=now;tx=nx;ty=ny;active=true;
+   el.classList.add('cp-active');el.style.setProperty('--glare','1');kick();
   }
-  function leave(){active=false;tx=0;ty=0;el.style.setProperty('--glare','0');kick()}
-  el.addEventListener('pointermove',move,{passive:true});
-  el.addEventListener('pointerdown',move,{passive:true});
-  el.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')leave()},{passive:true});
-  el.addEventListener('pointerleave',leave,{passive:true});
+  function leave(){active=false;dragging=false;tx=0;ty=0;el.classList.remove('cp-active');el.style.setProperty('--glare','0');kick()}
+  el.addEventListener('pointermove',setFromEvent,{passive:true});
+  el.addEventListener('pointerdown',function(e){dragging=true;moved=0;downX=e.clientX;downY=e.clientY;downT=Date.now();setFromEvent(e)},{passive:true});
+  el.addEventListener('pointermove',function(e){if(dragging)moved=Math.max(moved,Math.hypot(e.clientX-downX,e.clientY-downY))},{passive:true});
+  el.addEventListener('pointerup',function(e){
+   var wasDrag=moved>14||Date.now()-downT>450;dragging=false;
+   if(!wasDrag){el.classList.remove('cp-pulse-on');void el.offsetWidth;el.classList.add('cp-pulse-on');
+    if(img)lightbox(img.getAttribute('src'),img.getAttribute('alt'));}
+   if(e.pointerType!=='mouse')leave();
+  },{passive:true});
+  el.addEventListener('pointerleave',function(){if(!dragging)leave()},{passive:true});
   el.addEventListener('pointercancel',leave,{passive:true});
-  el.addEventListener('focus',function(){tx=0.22;ty=-0.14;active=true;el.style.setProperty('--glare','1');kick()});
+  el.addEventListener('focus',function(){tx=0.20;ty=-0.12;active=true;el.classList.add('cp-active');el.style.setProperty('--glare','1');kick()});
   el.addEventListener('blur',leave);
   el.addEventListener('keydown',function(e){
    var step=0.14,used=true;
@@ -1011,10 +1064,33 @@ document.addEventListener('click',function(e){var t=e.target.closest('button,a,[
    else if(e.key==='ArrowRight')tx=Math.min(0.5,tx+step);
    else if(e.key==='ArrowUp')ty=Math.max(-0.5,ty-step);
    else if(e.key==='ArrowDown')ty=Math.min(0.5,ty+step);
+   else if(e.key==='Enter'||e.key===' '){if(img)lightbox(img.getAttribute('src'),img.getAttribute('alt'))}
    else if(e.key==='Escape')leave();
    else used=false;
-   if(used){e.preventDefault();active=true;el.style.setProperty('--glare','1');kick()}
+   if(used){e.preventDefault();active=true;el.classList.add('cp-active');el.style.setProperty('--glare','1');kick()}
   });
+  /* entrance + scroll parallax */
+  if('IntersectionObserver' in window&&!reduced){
+   new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)el.classList.add('cp-in')})},{threshold:0.18}).observe(el);
+   var ticking=false;
+   window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){ticking=false;
+     var r=el.getBoundingClientRect(),vh=window.innerHeight||1;
+     var p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/(vh/2)));
+     el.style.setProperty('--scroll',(p*-12).toFixed(1)+'px');
+    });
+   },{passive:true});
+  }else{el.classList.add('cp-in')}
+  /* device orientation: only where no permission prompt is required */
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'&&!reduced){
+   window.addEventListener('deviceorientation',function(e){
+    if(active||e.gamma==null||e.beta==null)return;
+    var r=el.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
+    tx=Math.max(-0.4,Math.min(0.4,e.gamma/70));ty=Math.max(-0.4,Math.min(0.4,(e.beta-45)/90));
+    el.style.setProperty('--glare','0.55');kick();
+   },{passive:true});
+  }
  });
 })();
 </script></body></html>
