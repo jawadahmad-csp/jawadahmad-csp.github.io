@@ -1133,7 +1133,89 @@ html[data-theme="evening"] .complete-portrait .cp-frame{background:#17171c}
 .cp-lightbox button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.10);color:#fff;font-size:22px;cursor:pointer}
 @keyframes cpZoomIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.complete-portrait .cp-stage,.complete-portrait .cp-frame,.complete-portrait .cp-frame img,.complete-portrait .ring,.complete-portrait .cp-blueprint,.complete-portrait .cp-glow{transform:none!important;transition:none!important;animation:none!important}.complete-portrait .cp-glare,.complete-portrait .cp-shine,.complete-portrait .cp-depth{display:none}.cp-lightbox figure{animation:none}}
-</style></head>
+</style><style id="dark-contrast-fix">
+/* Dark (evening) contrast fix 2026-12-29: readable text on charcoal.
+   White/day mode is untouched. */
+.legend-blue{color:#0b5fa5;font-weight:700}
+.legend-red{color:#b91c1c;font-weight:700}
+html[data-theme="evening"] .legend-blue{color:#6ec1ff!important}
+html[data-theme="evening"] .legend-red{color:#ff7a6b!important}
+/* Lab slider labels + every form/control label */
+html[data-theme="evening"] .lab-controls label,
+html[data-theme="evening"] .cform label,
+html[data-theme="evening"] label{color:#f5f5f7!important;font-weight:600}
+html[data-theme="evening"] .scen-bar .scen-label,
+html[data-theme="evening"] #labCounter,
+html[data-theme="evening"] .qrow small,
+html[data-theme="evening"] .eq-note,
+html[data-theme="evening"] .badge-hint,
+html[data-theme="evening"] .findme,
+html[data-theme="evening"] .loadcap{color:#c3c9d4!important}
+/* Small muted text a step brighter for phone reading */
+html[data-theme="evening"] .muted,html[data-theme="evening"] .tile span,
+html[data-theme="evening"] .gallery figcaption,
+html[data-theme="evening"] .videos figcaption,
+html[data-theme="evening"] .video-note,
+html[data-theme="evening"] .ov-hero figcaption,
+html[data-theme="evening"] .fine,html[data-theme="evening"] .crumb,
+html[data-theme="evening"] figcaption{color:#b8bfca!important}
+html[data-theme="evening"] .lab-readout{color:#ffa04d!important}
+html[data-theme="evening"] .lab-readout b{color:#ffffff!important}
+/* Sliders: visible track + thumb on dark */
+html[data-theme="evening"] input[type=range]{accent-color:#ff7a1a!important}
+html[data-theme="evening"] input[type=range]::-webkit-slider-runnable-track{
+  height:6px;border-radius:99px;background:rgba(255,255,255,.28)}
+html[data-theme="evening"] input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;
+  border-radius:50%;background:#ff7a1a;border:2px solid #ffd9b8;
+  box-shadow:0 2px 10px rgba(0,0,0,.6)}
+html[data-theme="evening"] input[type=range]::-moz-range-track{
+  height:6px;border-radius:99px;background:rgba(255,255,255,.28)}
+html[data-theme="evening"] input[type=range]::-moz-range-progress{
+  height:6px;border-radius:99px;background:#ff7a1a}
+html[data-theme="evening"] input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:#ff7a1a;
+  border:2px solid #ffd9b8;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+html[data-theme="evening"] input[type=range]:focus-visible{
+  outline:2px solid #ffa04d;outline-offset:4px;border-radius:99px}
+/* Chips / pills / buttons: hover + selected stay readable on dark */
+html[data-theme="evening"] .tabs button:hover,
+html[data-theme="evening"] .lab-pill:hover,
+html[data-theme="evening"] .lab-navbtn:hover,
+html[data-theme="evening"] .smallbtn:hover,
+html[data-theme="evening"] .backbtn:hover{
+  color:#ffffff!important;background:rgba(255,122,26,.18)!important;
+  border-color:rgba(255,122,26,.75)!important}
+html[data-theme="evening"] .scen-pill:hover{
+  color:#ffffff!important;background:rgba(93,185,255,.16)!important;
+  border-color:rgba(93,185,255,.8)!important}
+html[data-theme="evening"] .tabs button[aria-selected="true"],
+html[data-theme="evening"] .lab-pill[aria-selected="true"],
+html[data-theme="evening"] .scen-pill[aria-pressed="true"],
+html[data-theme="evening"] .smallbtn[aria-pressed="true"]{
+  background:#ff7a1a!important;color:#1a0e00!important;border-color:#ff7a1a!important}
+html[data-theme="evening"] .iconbtn{color:#e8ebf0!important;
+  background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.16)!important}
+html[data-theme="evening"] .iconbtn:hover{color:#ffffff!important;border-color:#ff7a1a!important}
+html[data-theme="evening"] .iconbtn[aria-pressed="true"]{
+  background:#ff7a1a!important;color:#1a0e00!important}
+/* Disabled: dimmed but still readable, never black */
+html[data-theme="evening"] button:disabled,
+html[data-theme="evening"] input:disabled,
+html[data-theme="evening"] select:disabled,
+html[data-theme="evening"] textarea:disabled,
+html[data-theme="evening"] [aria-disabled="true"]{
+  color:#9aa3b2!important;background:rgba(255,255,255,.04)!important;
+  border-color:rgba(255,255,255,.12)!important;opacity:.8;cursor:not-allowed}
+/* Inputs, placeholders, selects */
+html[data-theme="evening"] input::placeholder,
+html[data-theme="evening"] textarea::placeholder{color:#9aa3b2!important;opacity:1}
+html[data-theme="evening"] select option{background:#151518;color:#f5f5f7}
+html[data-theme="evening"] a:hover{color:#ffffff}
+html[data-theme="evening"] summary{color:#f5f5f7!important}
+html[data-theme="evening"] details p{color:#b8bfca!important}
+</style>
+</head>
 <body>
 
 <div id="loader" role="dialog" aria-label="Cinematic intro — a village, three hazards, and the building designed to stand. Press Skip or Escape to enter the site.">
@@ -1254,7 +1336,7 @@ html[data-theme="evening"] .complete-portrait .cp-frame{background:#17171c}
       <article class="lab-card wide reveal" data-short="Truss Bridge">
         <span class="lab-tag">Signature 01 — Playable</span>
         <h3>Truss bridge — drive the truck, mind the members</h3>
-        <p>Member forces from a real stiffness-method truss analysis, solved live. <span style="color:#0b5fa5;font-weight:700">Blue = tension</span>, <span style="color:#b91c1c;font-weight:700">red = compression</span>, thickness grows with force. Push the overload far enough and the weakest member snaps.</p>
+        <p>Member forces from a real stiffness-method truss analysis, solved live. <span class="legend-blue">Blue = tension</span>, <span class="legend-red">red = compression</span>, thickness grows with force. Push the overload far enough and the weakest member snaps.</p>
         <canvas class="lab-canvas" id="trussCanvas" width="1440" height="900" data-dw="960" data-dh="600" tabindex="0" role="application" aria-label="Playable truss bridge. Use left and right arrow keys or the slider to drive the truck across."></canvas>
         <div class="lab-controls">
           <label>Truck position <input type="range" id="truckPos" min="0" max="100" value="8" aria-label="Truck position across bridge"></label>
